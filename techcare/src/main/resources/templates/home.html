@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechCare Hospital</title>
+
+    <!-- CSS File -->
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+
+        <!-- Hospital Logo / Name -->
+        <a href="#home" class="logo">
+            ✚ TechCare
+        </a>
+
+        <!-- Navigation Links -->
+        <div class="nav-links">
+
+            <a href="#home" class="active">Home</a>
+
+            <a href="#about">About Us</a>
+
+            <a href="#departments">Departments</a>
+
+            <a href="#services">Services</a>
+
+            <a href="#doctors">Doctors</a>
+
+            <a href="#contact">Contact</a>
+
+            <a href="#appointment" class="appointment-btn">
+                Book Appointment
+            </a>
+
+        </div>
+
+    </nav>
+
+    <!-- Homepage Content -->
+    <section id="home">
+        <h1>Welcome to TechCare Hospital</h1>
+        <p>Your Health, Our Priority.</p>
+    </section>
+
+</body>
+
+</html>
