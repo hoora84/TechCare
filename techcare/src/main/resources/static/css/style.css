@@ -143,3 +143,14 @@ body {
     color: #172b4d;
     line-height: 1.2;
 }
+
+/* Hero Description */
+
+.hero-description {
+    font-size: 18px;
+    color: #9299a3;
+    line-height: 1.8;
+    max-width: 750px;
+    margin: 22px auto 0;
+    font-weight: 400;
+}
