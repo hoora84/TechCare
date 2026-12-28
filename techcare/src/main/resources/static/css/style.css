@@ -154,3 +154,18 @@ body {
     margin: 22px auto 0;
     font-weight: 400;
 }
+
+/* Second Section */
+
+.trusted-section {
+    min-height: 250px;
+    padding: 70px 6%;
+    background-color: #ffffff;
+}
+
+.trusted-section h2 {
+    font-size: 36px;
+    font-weight: 700;
+    color: #172b4d;
+    text-align: left;
+}
