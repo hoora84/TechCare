@@ -701,3 +701,43 @@ body {
     }
 
 }
+
+/* HOME HERO APPOINTMENT BUTTON */
+
+.hero-buttons {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+}
+
+.book-appointment-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 15px 28px;
+
+    background-color: #2583d8;
+    color: #ffffff;
+
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: 600;
+
+    border-radius: 8px;
+
+    box-shadow: 0 5px 15px rgba(37, 131, 216, 0.20);
+
+    transition: all 0.3s ease;
+}
+
+.book-appointment-btn:hover {
+    background-color: #172b4d;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(23, 43, 77, 0.20);
+}
+
+.book-appointment-btn span {
+    font-size: 19px;
+}
