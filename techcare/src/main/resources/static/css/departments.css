@@ -134,14 +134,7 @@ body {
     gap: 25px;
 }
 
-.department-card {
-    background-color: #ffffff;
-    padding: 30px;
-    border: 1px solid #edf0f4;
-    border-radius: 14px;
-    box-shadow: 0 5px 22px rgba(25, 55, 90, 0.05);
-    transition: 0.3s ease;
-}
+
 
 .department-card:hover {
     transform: translateY(-6px);
@@ -161,24 +154,7 @@ body {
     margin-bottom: 22px;
 }
 
-.department-card h2 {
-    font-size: 21px;
-    margin-bottom: 13px;
-}
 
-.department-card p {
-    color: #9299a3;
-    font-size: 14px;
-    line-height: 1.8;
-    margin-bottom: 22px;
-}
-
-.department-card a {
-    color: #2583d8;
-    font-size: 14px;
-    font-weight: 700;
-    text-decoration: none;
-}
 
 .department-card a:hover {
     color: #172b4d;
@@ -225,7 +201,131 @@ body {
         font-size: 30px;
     }
 
+    
+}
+
+
+/* DEPARTMENT GRID */
+
+.departments-container {
+    padding: 20px 7% 80px;
+}
+
+.department-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* DEPARTMENT CARD */
+
+.department-card {
+    position: relative;
+    background-color: #ffffff;
+    padding: 30px;
+    border: 1px solid #edf0f4;
+    border-radius: 14px;
+    box-shadow: 0 5px 22px rgba(25, 55, 90, 0.05);
+    transition: 0.3s ease;
+    overflow: hidden;
+}
+
+.department-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(25, 55, 90, 0.10);
+    border-color: #c9e4fa;
+}
+
+.department-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: #e3f2ff;
+    color: #2583d8;
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+.department-number {
+    position: absolute;
+    top: 30px;
+    right: 25px;
+    color: #dceaf6;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.department-card h2 {
+    color: #172b4d;
+    font-size: 20px;
+    line-height: 1.5;
+    margin-bottom: 12px;
+}
+
+.department-card p {
+    color: #9299a3;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 18px;
+}
+
+/* SERVICE LIST */
+
+.department-card ul {
+    list-style: none;
+    padding: 0;
+    margin-bottom: 22px;
+}
+
+.department-card ul li {
+    position: relative;
+    color: #536174;
+    font-size: 14px;
+    padding: 8px 0 8px 20px;
+    border-bottom: 1px solid #f0f3f7;
+}
+
+.department-card ul li::before {
+    content: "✓";
+    position: absolute;
+    left: 0;
+    color: #2583d8;
+    font-weight: bold;
+}
+
+/* EXPLORE LINK */
+
+.department-card a {
+    display: inline-block;
+    color: #2583d8;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    margin-top: 5px;
+}
+
+.department-card a:hover {
+    color: #172b4d;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1050px) {
+    .department-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
     .department-grid {
         grid-template-columns: 1fr;
     }
+
+    .departments-container {
+        padding: 20px 5% 60px;
+    }
 }
+

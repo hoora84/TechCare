@@ -53,68 +53,125 @@
         </section>
 
         <!-- DEPARTMENT CARDS -->
+
+            
         <section class="departments-container">
 
             <div class="department-grid" id="departmentGrid">
 
+                <!-- 1. MEDICAL DEPARTMENT -->
                 <div class="department-card">
                     <div class="department-icon">♡</div>
-                    <h2>Cardiology</h2>
+                    <span class="department-number">01</span>
+                    <h2>Medical Department</h2>
                     <p>
-                        Specialised care for heart health and
-                        cardiovascular conditions.
+                        Comprehensive medical care, diagnosis and
+                        treatment for various health conditions.
                     </p>
-                    <a href="#">Learn More →</a>
+                    <ul>
+                        <li>Cardiology</li>
+                        <li>Neurology</li>
+                        <li>General Medicine</li>
+                    </ul>
+                    <a href="#">Explore Department →</a>
                 </div>
 
-                <div class="department-card">
-                    <div class="department-icon">✚</div>
-                    <h2>Neurology</h2>
-                    <p>
-                        Medical care for the brain, nerves and
-                        nervous system.
-                    </p>
-                    <a href="#">Learn More →</a>
-                </div>
-
-                <div class="department-card">
-                    <div class="department-icon">♧</div>
-                    <h2>Paediatrics</h2>
-                    <p>
-                        Dedicated healthcare services for infants,
-                        children and young people.
-                    </p>
-                    <a href="#">Learn More →</a>
-                </div>
-
+                <!-- 2. SURGICAL DEPARTMENT -->
                 <div class="department-card">
                     <div class="department-icon">⚕</div>
-                    <h2>Orthopaedics</h2>
+                    <span class="department-number">02</span>
+                    <h2>Surgical Department</h2>
                     <p>
-                        Care for bones, joints, muscles and
-                        musculoskeletal health.
+                        Advanced surgical care provided by experienced
+                        surgical professionals.
                     </p>
-                    <a href="#">Learn More →</a>
+                    <ul>
+                        <li>General Surgery</li>
+                        <li>Orthopaedic Surgery</li>
+                        <li>Urology</li>
+                    </ul>
+                    <a href="#">Explore Department →</a>
                 </div>
 
+                <!-- 3. WOMEN'S AND CHILDREN'S -->
                 <div class="department-card">
-                    <div class="department-icon">✿</div>
-                    <h2>Dermatology</h2>
+                    <div class="department-icon">♡</div>
+                    <span class="department-number">03</span>
+                    <h2>Women's and Children's Department</h2>
                     <p>
-                        Specialised services for skin, hair and
-                        nail health.
+                        Specialised healthcare for women, mothers,
+                        newborn babies and children.
                     </p>
-                    <a href="#">Learn More →</a>
+                    <ul>
+                        <li>Obstetrics and Gynaecology</li>
+                        <li>Paediatrics</li>
+                        <li>Neonatology</li>
+                    </ul>
+                    <a href="#">Explore Department →</a>
                 </div>
 
+                <!-- 4. DIAGNOSTIC DEPARTMENT -->
+                <div class="department-card">
+                    <div class="department-icon">⌕</div>
+                    <span class="department-number">04</span>
+                    <h2>Diagnostic Department</h2>
+                    <p>
+                        Medical testing and imaging services to support
+                        accurate diagnosis.
+                    </p>
+                    <ul>
+                        <li>Laboratory Services</li>
+                        <li>Radiology and Imaging</li>
+                        <li>ECG and Cardiac Testing</li>
+                    </ul>
+                    <a href="#">Explore Department →</a>
+                </div>
+
+                <!-- 5. EMERGENCY AND CRITICAL CARE -->
                 <div class="department-card">
                     <div class="department-icon">✚</div>
-                    <h2>General Medicine</h2>
+                    <span class="department-number">05</span>
+                    <h2>Emergency and Critical Care Department</h2>
                     <p>
-                        Comprehensive medical assessment,
-                        diagnosis and treatment.
+                        Urgent medical attention and specialised
+                        monitoring for critically ill patients.
                     </p>
-                    <a href="#">Learn More →</a>
+                    <ul>
+                        <li>Emergency Care</li>
+                        <li>Intensive Care Unit (ICU)</li>
+                    </ul>
+                    <a href="#">Explore Department →</a>
+                </div>
+
+                <!-- 6. OTHER SPECIALIST DEPARTMENTS -->
+                <div class="department-card">
+                    <div class="department-icon">✿</div>
+                    <span class="department-number">06</span>
+                    <h2>Other Specialist Departments</h2>
+                    <p>
+                        Additional specialised healthcare services
+                        for different medical needs.
+                    </p>
+                    <ul>
+                        <li>Dermatology</li>
+                    </ul>
+                    <a href="#">Explore Department →</a>
+                </div>
+
+                <!-- 7. HOSPITAL SUPPORT SERVICES -->
+                <div class="department-card">
+                    <div class="department-icon">✚</div>
+                    <span class="department-number">07</span>
+                    <h2>Hospital Support Services</h2>
+                    <p>
+                        Essential supporting services that help
+                        provide complete patient care.
+                    </p>
+                    <ul>
+                        <li>Pharmacy Services</li>
+                        <li>Physiotherapy Services</li>
+                    </ul>
+                    <a href="#">Explore Department →</a>
                 </div>
 
             </div>
@@ -125,38 +182,44 @@
 
         </section>
 
+
     </main>
 
-    <script>
-        const searchInput = document.getElementById("departmentSearch");
-        const cards = document.querySelectorAll(".department-card");
-        const noResults = document.getElementById("noResults");
+    
+<script>
+    const searchInput =
+        document.getElementById("departmentSearch");
 
-        searchInput.addEventListener("input", function () {
-            const searchText = this.value.toLowerCase();
-            let visibleCount = 0;
+    const cards =
+        document.querySelectorAll(".department-card");
 
-            cards.forEach(function (card) {
-                const departmentName =
-                    card.querySelector("h2").textContent.toLowerCase();
+    const noResults =
+        document.getElementById("noResults");
 
-                const description =
-                    card.querySelector("p").textContent.toLowerCase();
+    searchInput.addEventListener("input", function () {
 
-                const matches =
-                    departmentName.includes(searchText) ||
-                    description.includes(searchText);
+        const searchText = this.value.toLowerCase().trim();
+        let visibleCount = 0;
 
-                card.style.display = matches ? "block" : "none";
+        cards.forEach(function (card) {
 
-                if (matches) {
-                    visibleCount++;
-                }
-            });
+            const cardContent = card.textContent.toLowerCase();
 
-            noResults.hidden = visibleCount !== 0;
+            const matches = cardContent.includes(searchText);
+
+            card.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleCount++;
+            }
+
         });
-    </script>
+
+        noResults.hidden = visibleCount !== 0;
+
+    });
+</script>
+
 
 </body>
 </html>
