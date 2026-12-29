@@ -74,7 +74,47 @@
             through compassion, innovation, and medical excellence.
         </p>
 
+        <!-- ECG Pulse Wave -->
+        <div class="ecg-container">
+            <svg class="ecg-wave" viewBox="0 0 700 100"
+                xmlns="http://www.w3.org/2000/svg">
+
+                <path class="ecg-line"
+                    d="M 0 50
+                        L 100 50
+                        L 130 50
+                        L 150 25
+                        L 170 75
+                        L 195 10
+                        L 220 50
+                        L 280 50
+                        L 310 50
+                        L 330 35
+                        L 350 65
+                        L 370 50
+                        L 700 50" />
+
+            </svg>
+        </div>
+
     </section>
+
+    <script>
+        const ecgWave = document.querySelector(".ecg-wave");
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    ecgWave.classList.add("is-visible");
+                    observer.unobserve(ecgWave);
+                }
+            });
+        }, {
+            threshold: 0.5
+        });
+
+        observer.observe(ecgWave);
+    </script>
 
 </body>
 
