@@ -1,0 +1,162 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Departments | TechCare</title>
+    <link rel="stylesheet" th:href="@{/css/departments.css}">
+</head>
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header class="top-header">
+
+        <a href="/" class="logo">
+            <span class="logo-icon">✚</span>
+            TechCare
+        </a>
+
+        <div class="search-box">
+            <span>⌕</span>
+            <input type="text" id="departmentSearch"
+                   placeholder="Search departments...">
+        </div>
+
+        <nav class="navigation">
+            <a href="/">Home</a>
+            <a href="/#about">About Us</a>
+            <a href="/departments" class="active">Departments</a>
+            <a href="/#contact">Contact</a>
+            <a href="/#appointment" class="appointment-btn">
+                Book Appointment
+            </a>
+        </nav>
+
+    </header>
+
+    <!-- PAGE INTRODUCTION -->
+    <main>
+
+        <section class="department-hero">
+
+            <span class="small-label">OUR MEDICAL SERVICES</span>
+
+            <h1>Explore Our Departments</h1>
+
+            <p>
+                Discover our specialised medical departments, where
+                experienced healthcare professionals provide quality
+                care for your health and well-being.
+            </p>
+
+        </section>
+
+        <!-- DEPARTMENT CARDS -->
+        <section class="departments-container">
+
+            <div class="department-grid" id="departmentGrid">
+
+                <div class="department-card">
+                    <div class="department-icon">♡</div>
+                    <h2>Cardiology</h2>
+                    <p>
+                        Specialised care for heart health and
+                        cardiovascular conditions.
+                    </p>
+                    <a href="#">Learn More →</a>
+                </div>
+
+                <div class="department-card">
+                    <div class="department-icon">✚</div>
+                    <h2>Neurology</h2>
+                    <p>
+                        Medical care for the brain, nerves and
+                        nervous system.
+                    </p>
+                    <a href="#">Learn More →</a>
+                </div>
+
+                <div class="department-card">
+                    <div class="department-icon">♧</div>
+                    <h2>Paediatrics</h2>
+                    <p>
+                        Dedicated healthcare services for infants,
+                        children and young people.
+                    </p>
+                    <a href="#">Learn More →</a>
+                </div>
+
+                <div class="department-card">
+                    <div class="department-icon">⚕</div>
+                    <h2>Orthopaedics</h2>
+                    <p>
+                        Care for bones, joints, muscles and
+                        musculoskeletal health.
+                    </p>
+                    <a href="#">Learn More →</a>
+                </div>
+
+                <div class="department-card">
+                    <div class="department-icon">✿</div>
+                    <h2>Dermatology</h2>
+                    <p>
+                        Specialised services for skin, hair and
+                        nail health.
+                    </p>
+                    <a href="#">Learn More →</a>
+                </div>
+
+                <div class="department-card">
+                    <div class="department-icon">✚</div>
+                    <h2>General Medicine</h2>
+                    <p>
+                        Comprehensive medical assessment,
+                        diagnosis and treatment.
+                    </p>
+                    <a href="#">Learn More →</a>
+                </div>
+
+            </div>
+
+            <p id="noResults" class="no-results" hidden>
+                No departments found. Try another search.
+            </p>
+
+        </section>
+
+    </main>
+
+    <script>
+        const searchInput = document.getElementById("departmentSearch");
+        const cards = document.querySelectorAll(".department-card");
+        const noResults = document.getElementById("noResults");
+
+        searchInput.addEventListener("input", function () {
+            const searchText = this.value.toLowerCase();
+            let visibleCount = 0;
+
+            cards.forEach(function (card) {
+                const departmentName =
+                    card.querySelector("h2").textContent.toLowerCase();
+
+                const description =
+                    card.querySelector("p").textContent.toLowerCase();
+
+                const matches =
+                    departmentName.includes(searchText) ||
+                    description.includes(searchText);
+
+                card.style.display = matches ? "block" : "none";
+
+                if (matches) {
+                    visibleCount++;
+                }
+            });
+
+            noResults.hidden = visibleCount !== 0;
+        });
+    </script>
+
+</body>
+</html>

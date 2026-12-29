@@ -1,0 +1,231 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f8fbff;
+    color: #172b4d;
+}
+
+/* TOP HEADER */
+
+.top-header {
+    min-height: 85px;
+    padding: 15px 5%;
+    background-color: #ffffff;
+    border-bottom: 1px solid #edf0f4;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo {
+    color: #172b4d;
+    text-decoration: none;
+    font-size: 25px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.logo-icon {
+    color: #2583d8;
+}
+
+/* SEARCH BAR */
+
+.search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background-color: #f5f8fc;
+    border: 1px solid #e4eaf1;
+    border-radius: 50px;
+    padding: 12px 18px;
+    width: 380px;
+}
+
+.search-box span {
+    color: #2583d8;
+    font-size: 22px;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-size: 14px;
+}
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.navigation a {
+    text-decoration: none;
+    color: #536174;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.navigation a:hover,
+.navigation a.active {
+    color: #2583d8;
+}
+
+.navigation .appointment-btn {
+    background-color: #2583d8;
+    color: white;
+    padding: 13px 18px;
+    border-radius: 7px;
+}
+
+/* PAGE INTRODUCTION */
+
+.department-hero {
+    text-align: center;
+    padding: 75px 20px 45px;
+}
+
+.small-label {
+    display: inline-block;
+    background-color: #e3f2ff;
+    color: #2583d8;
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.department-hero h1 {
+    font-size: 42px;
+    margin-top: 22px;
+    color: #172b4d;
+}
+
+.department-hero p {
+    max-width: 650px;
+    margin: 18px auto 0;
+    color: #9299a3;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+/* DEPARTMENT CARDS */
+
+.departments-container {
+    padding: 20px 7% 80px;
+}
+
+.department-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.department-card {
+    background-color: #ffffff;
+    padding: 30px;
+    border: 1px solid #edf0f4;
+    border-radius: 14px;
+    box-shadow: 0 5px 22px rgba(25, 55, 90, 0.05);
+    transition: 0.3s ease;
+}
+
+.department-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 28px rgba(25, 55, 90, 0.10);
+}
+
+.department-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background-color: #e3f2ff;
+    color: #2583d8;
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+.department-card h2 {
+    font-size: 21px;
+    margin-bottom: 13px;
+}
+
+.department-card p {
+    color: #9299a3;
+    font-size: 14px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.department-card a {
+    color: #2583d8;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.department-card a:hover {
+    color: #172b4d;
+}
+
+.no-results {
+    text-align: center;
+    color: #657184;
+    padding: 35px;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1050px) {
+    .top-header {
+        flex-wrap: wrap;
+    }
+
+    .department-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .navigation {
+        flex-wrap: wrap;
+    }
+}
+
+@media (max-width: 650px) {
+    .top-header {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .navigation {
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .department-hero h1 {
+        font-size: 30px;
+    }
+
+    .department-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -11,4 +11,9 @@ public class HomeController {
         return "home";
     }
 
+    @GetMapping("/departments")
+    public String departments() {
+        return "departments";
+    }
+
 }
