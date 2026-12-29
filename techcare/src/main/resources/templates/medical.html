@@ -1,0 +1,545 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medical Department | TechCare</title>
+
+    <link rel="stylesheet" th:href="@{/css/medical.css}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="medical-header">
+
+    <a href="/" class="logo">
+        <span>✚</span> TechCare
+    </a>
+
+    <div class="header-search">
+        <span>⌕</span>
+        <input type="text" id="serviceSearch"
+               placeholder="Search medical services...">
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#about">About Us</a>
+        <a href="/departments" class="active">Departments</a>
+        <a href="/#contact">Contact</a>
+        <a href="/appointment" class="appointment-btn">
+            Book Appointment
+        </a>
+    </nav>
+
+</header>
+
+<!-- PAGE BANNER -->
+<section class="medical-hero">
+
+    <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/departments">Departments</a>
+        <span>/</span>
+        <span>Medical Department</span>
+    </div>
+
+    <span class="hero-label">SPECIALISED MEDICAL CARE</span>
+
+    <h1>Medical Department</h1>
+
+    <p>
+        At TechCare, our Medical Department provides comprehensive
+        healthcare through specialised medical services and
+        experienced healthcare professionals. Explore our services
+        and find the right specialist for your healthcare needs.
+    </p>
+
+</section>
+
+<!-- SERVICES SECTION -->
+<main class="medical-main">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">OUR SPECIALITIES</span>
+            <h2>Explore Our Medical Services</h2>
+            <p>
+                Discover our specialised services and meet the
+                healthcare professionals who provide patient care.
+            </p>
+        </div>
+
+        <div class="service-count">
+            <strong>15</strong>
+            <span>Medical Services</span>
+        </div>
+
+    </div>
+
+    <!-- SERVICE CARDS -->
+    <div class="medical-grid" id="medicalGrid">
+
+        <!-- CARDIOLOGY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">♡</div>
+                <span class="service-number">01</span>
+            </div>
+
+            <h3>Cardiology</h3>
+
+            <p>
+                Specialised medical care for heart health and
+                cardiovascular conditions.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Cardiologist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+        <!-- NEUROLOGY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">◎</div>
+                <span class="service-number">02</span>
+            </div>
+
+            <h3>Neurology</h3>
+
+            <p>
+                Diagnosis and treatment of conditions affecting
+                the brain, spinal cord and nervous system.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Neurologist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+        <!-- DERMATOLOGY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">✿</div>
+                <span class="service-number">03</span>
+            </div>
+
+            <h3>Dermatology</h3>
+
+            <p>
+                Medical care for skin, hair and nail conditions
+                through specialised dermatological services.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Dermatologist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+        <!-- GASTROENTEROLOGY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">◉</div>
+                <span class="service-number">04</span>
+            </div>
+
+            <h3>Gastroenterology</h3>
+
+            <p>
+                Specialised care for digestive system conditions
+                involving the stomach, intestines and liver.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Gastroenterologist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+        <!-- NEPHROLOGY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">♧</div>
+                <span class="service-number">05</span>
+            </div>
+
+            <h3>Nephrology</h3>
+
+            <p>
+                Medical services focused on kidney health and
+                the management of kidney-related conditions.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Nephrologist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+        <!-- PULMONOLOGY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">♧</div>
+                <span class="service-number">06</span>
+            </div>
+
+            <h3>Pulmonology</h3>
+
+            <p>
+                Specialised medical care for lung health and
+                respiratory system conditions.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Pulmonologist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+        <!-- ENDOCRINOLOGY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">◇</div>
+                <span class="service-number">07</span>
+            </div>
+
+            <h3>Endocrinology</h3>
+
+            <p>
+                Diagnosis and management of hormone-related
+                conditions and endocrine disorders.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Endocrinologist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+        <!-- RHEUMATOLOGY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">✧</div>
+                <span class="service-number">08</span>
+            </div>
+
+            <h3>Rheumatology</h3>
+
+            <p>
+                Specialised care for arthritis, joint conditions
+                and autoimmune rheumatic diseases.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Rheumatologist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+        <!-- ONCOLOGY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">✚</div>
+                <span class="service-number">09</span>
+            </div>
+
+            <h3>Oncology</h3>
+
+            <p>
+                Specialised medical services for cancer assessment,
+                treatment and ongoing care.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Oncologist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+        <!-- PSYCHIATRY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">☼</div>
+                <span class="service-number">10</span>
+            </div>
+
+            <h3>Psychiatry</h3>
+
+            <p>
+                Medical assessment and treatment for mental
+                health and psychiatric conditions.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Psychiatrist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+        <!-- GENERAL MEDICINE -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">⚕</div>
+                <span class="service-number">11</span>
+            </div>
+
+            <h3>General Medicine</h3>
+
+            <p>
+                Comprehensive medical assessment and treatment
+                for a wide range of adult health conditions.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Physician</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+        <!-- INFECTIOUS DISEASES -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">✧</div>
+                <span class="service-number">12</span>
+            </div>
+
+            <h3>Infectious Diseases</h3>
+
+            <p>
+                Specialised diagnosis, treatment and management
+                of infectious diseases.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Infectious Diseases Specialist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+        <!-- HAEMATOLOGY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">♡</div>
+                <span class="service-number">13</span>
+            </div>
+
+            <h3>Haematology</h3>
+
+            <p>
+                Medical services for blood disorders and
+                conditions affecting blood-forming organs.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Haematologist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+        <!-- GERIATRICS -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">♧</div>
+                <span class="service-number">14</span>
+            </div>
+
+            <h3>Geriatrics</h3>
+
+            <p>
+                Specialised healthcare focused on the health
+                and well-being of older adults.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Geriatrician</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+        <!-- IMMUNOLOGY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">◇</div>
+                <span class="service-number">15</span>
+            </div>
+
+            <h3>Immunology</h3>
+
+            <p>
+                Specialised assessment of immune system
+                conditions and immunological disorders.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Immunologist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+    </div>
+
+    <p id="noResults" class="no-results" hidden>
+        No medical services found. Please try another search.
+    </p>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="medical-footer">
+    <h2>✚ TechCare</h2>
+    <p>Committed to compassionate care and medical excellence.</p>
+    <span>© 2026 TechCare. All rights reserved.</span>
+</footer>
+
+<!-- SEARCH FUNCTION -->
+<script>
+
+    const searchInput = document.getElementById("serviceSearch");
+
+    const cards = document.querySelectorAll(".service-card");
+
+    const noResults = document.getElementById("noResults");
+
+    searchInput.addEventListener("input", function () {
+
+        const searchText = this.value.toLowerCase().trim();
+
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+
+            const content = card.textContent.toLowerCase();
+
+            const matches = content.includes(searchText);
+
+            card.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleCount++;
+            }
+
+        });
+
+        noResults.hidden = visibleCount !== 0;
+
+    });
+
+</script>
+
+</body>
+</html>
