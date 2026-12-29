@@ -116,7 +116,7 @@ body {
 /* First Hero Section */
 
 .hero-section {
-    min-height: 500px;
+    min-height: 600px;
     padding: 100px 6%;
     background-color: #f8fbff;
     text-align: center;
@@ -160,7 +160,7 @@ body {
 .trusted-section {
     min-height: 250px;
     padding: 70px 6%;
-    background-color: #ffffff;
+    background-color: #f8fbff;
 }
 
 .trusted-section h2 {
@@ -168,4 +168,15 @@ body {
     font-weight: 700;
     color: #172b4d;
     text-align: left;
+}
+
+/* Trusted Section Description */
+
+.trusted-description {
+    font-size: 17px;
+    color: #9299a3;
+    line-height: 1.8;
+    margin-top: 15px;
+    max-width: 750px;
+    font-weight: 400;
 }
