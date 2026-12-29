@@ -460,3 +460,242 @@ body {
         font-size: 17px;
     }
 }
+
+/* ABOUT SECTION TWO-COLUMN LAYOUT */
+
+.about-section {
+    width: 100%;
+    padding: 75px 5%;
+    background-color: #ffffff;
+}
+
+.about-layout {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 55px;
+    align-items: start;
+}
+
+/* LEFT SIDE */
+
+.about-left {
+    min-width: 0;
+}
+
+.trusted-section {
+    padding: 0;
+    background-color: #ffffff;
+}
+
+.statistics-section {
+    padding: 20px 0 0;
+    background-color: #ffffff;
+    text-align: left;
+}
+
+.statistics-section h2 {
+    text-align: left;
+}
+
+.statistics-description {
+    text-align: left;
+}
+
+.statistics-container {
+    justify-content: flex-start;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.statistic-item {
+    flex: 0 1 145px;
+}
+
+.progress-circle {
+    width: 125px;
+    height: 125px;
+}
+
+
+/* RIGHT SIDE TESTIMONIALS */
+
+.testimonial-section {
+    padding-top: 5px;
+}
+
+.testimonial-heading {
+    margin-bottom: 25px;
+}
+
+.testimonial-heading span {
+    color: #2583d8;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.testimonial-heading h2 {
+    color: #172b4d;
+    font-size: 28px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+}
+
+.testimonial-heading p {
+    color: #9299a3;
+    font-size: 15px;
+    line-height: 1.7;
+}
+
+
+/* MASONRY REVIEW CARDS */
+
+.testimonial-masonry {
+    columns: 2;
+    column-gap: 16px;
+}
+
+.review-card {
+    display: inline-block;
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #edf0f4;
+    border-radius: 13px;
+    padding: 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 5px 22px rgba(25, 55, 90, 0.07);
+    break-inside: avoid;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.review-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 28px rgba(25, 55, 90, 0.12);
+}
+
+/* Different card heights */
+
+.review-card-one {
+    min-height: 225px;
+}
+
+.review-card-two {
+    min-height: 275px;
+}
+
+.review-card-three {
+    min-height: 205px;
+}
+
+
+/* STARS */
+
+.review-stars {
+    color: #f4b740;
+    font-size: 19px;
+    letter-spacing: 3px;
+    margin-bottom: 17px;
+}
+
+
+/* REVIEW TEXT */
+
+.review-text {
+    color: #657184;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+
+/* PATIENT INFORMATION */
+
+.review-author {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    border-top: 1px solid #edf0f4;
+    padding-top: 15px;
+}
+
+.patient-avatar {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    background-color: #e3f2ff;
+    color: #2583d8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 13px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.green-avatar {
+    background-color: #e5f6ec;
+    color: #36a66b;
+}
+
+.purple-avatar {
+    background-color: #eee9ff;
+    color: #8064c7;
+}
+
+.patient-details h4 {
+    color: #172b4d;
+    font-size: 13px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.email-icon {
+    color: #2583d8;
+    font-size: 13px;
+}
+
+.patient-details span {
+    display: block;
+    color: #9299a3;
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1050px) {
+
+    .about-layout {
+        grid-template-columns: 1fr;
+        gap: 55px;
+    }
+
+    .testimonial-section {
+        width: 100%;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .testimonial-masonry {
+        columns: 1;
+    }
+
+    .statistics-container {
+        justify-content: center;
+        gap: 35px;
+    }
+
+    .about-section {
+        padding: 50px 5%;
+    }
+
+    .testimonial-heading h2 {
+        font-size: 24px;
+    }
+
+}
