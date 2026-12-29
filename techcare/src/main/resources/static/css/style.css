@@ -309,14 +309,14 @@ body {
 
 .about-section {
     width: 100%;
-    background-color: #ffffff;
+    background-color: #f8fbff;
 }
 
 /* Trusted and Proven */
 
 .trusted-section {
     padding: 70px 6% 20px;
-    background-color: #ffffff;
+    background-color: #f8fbff;
 }
 
 .trusted-section h2 {
@@ -372,14 +372,14 @@ body {
 
 .statistics-section {
     padding: 20px 6% 80px;
-    background-color: #ffffff;
+    background-color: #f8fbff;
     text-align: left;
 }
 
 .statistics-section h2 {
     font-size: 22px;
-    color: #172b4d;
-    margin-bottom: 15px;
+    color: #1b5a90;
+    margin-bottom: 10px;
     text-align: left;
 }
 
@@ -465,8 +465,8 @@ body {
 
 .about-section {
     width: 100%;
-    padding: 75px 5%;
-    background-color: #ffffff;
+    padding: 50px 5%;
+    background-color: #f8fbff;
 }
 
 .about-layout {
@@ -484,12 +484,12 @@ body {
 
 .trusted-section {
     padding: 0;
-    background-color: #ffffff;
+    background-color: #f8fbff;
 }
 
 .statistics-section {
     padding: 20px 0 0;
-    background-color: #ffffff;
+    background-color: #f8fbff;
     text-align: left;
 }
 
@@ -691,7 +691,9 @@ body {
     }
 
     .about-section {
-        padding: 50px 5%;
+    width: 100%;
+    padding: 75px 5%;
+    background-color: #f8fbff;
     }
 
     .testimonial-heading h2 {
