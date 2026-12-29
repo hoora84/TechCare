@@ -64,8 +64,11 @@
 
     </section>
 
-    <!-- Second Section -->
-    <section id="about" class="trusted-section">
+    <!-- About Us Section -->
+<section id="about" class="about-section">
+
+    <!-- Trusted and Proven Content -->
+    <div class="trusted-section">
 
         <h2>Trusted & Proven</h2>
 
@@ -77,27 +80,105 @@
         <!-- ECG Pulse Wave -->
         <div class="ecg-container">
             <svg class="ecg-wave" viewBox="0 0 700 100"
-                xmlns="http://www.w3.org/2000/svg">
+                 xmlns="http://www.w3.org/2000/svg">
 
                 <path class="ecg-line"
-                    d="M 0 50
-                        L 100 50
-                        L 130 50
-                        L 150 25
-                        L 170 75
-                        L 195 10
-                        L 220 50
-                        L 280 50
-                        L 310 50
-                        L 330 35
-                        L 350 65
-                        L 370 50
-                        L 700 50" />
+                    d="M 0 50 L 100 50 L 130 50 L 150 25
+                       L 170 75 L 195 10 L 220 50 L 280 50
+                       L 310 50 L 330 35 L 350 65 L 370 50
+                       L 700 50" />
 
             </svg>
         </div>
 
-    </section>
+    </div>
+
+    <!-- Healthcare Statistics - Part of About Us -->
+    <div class="statistics-section">
+
+        <h2>Our Commitment to Better Healthcare</h2>
+
+        <p class="statistics-description">
+            We continuously strive to provide excellent care and
+            reliable healthcare services for everyone.
+        </p>
+
+        <div class="statistics-container">
+
+            <!-- Patient Satisfaction -->
+            <div class="statistic-item">
+
+                <div class="progress-circle"
+                     data-percentage="90"
+                     data-color="#2583d8">
+
+                    <svg viewBox="0 0 120 120">
+                        <circle class="progress-background"
+                                cx="60" cy="60" r="48"></circle>
+
+                        <circle class="progress-bar"
+                                cx="60" cy="60" r="48"></circle>
+                    </svg>
+
+                    <span class="progress-value">0%</span>
+
+                </div>
+
+                <h3>Patient Satisfaction</h3>
+
+            </div>
+
+            <!-- Patient Experience -->
+            <div class="statistic-item">
+
+                <div class="progress-circle"
+                     data-percentage="85"
+                     data-color="#36a66b">
+
+                    <svg viewBox="0 0 120 120">
+                        <circle class="progress-background"
+                                cx="60" cy="60" r="48"></circle>
+
+                        <circle class="progress-bar"
+                                cx="60" cy="60" r="48"></circle>
+                    </svg>
+
+                    <span class="progress-value">0%</span>
+
+                </div>
+
+                <h3>Patient Experience</h3>
+
+            </div>
+
+            <!-- Service Availability -->
+            <div class="statistic-item">
+
+                <div class="progress-circle"
+                     data-percentage="98"
+                     data-color="#2583d8">
+
+                    <svg viewBox="0 0 120 120">
+                        <circle class="progress-background"
+                                cx="60" cy="60" r="48"></circle>
+
+                        <circle class="progress-bar"
+                                cx="60" cy="60" r="48"></circle>
+                    </svg>
+
+                    <span class="progress-value">0%</span>
+
+                </div>
+
+                <h3>Service Availability</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
     <script>
         const ecgWave = document.querySelector(".ecg-wave");
@@ -114,6 +195,67 @@
         });
 
         observer.observe(ecgWave);
+    </script>
+
+    <script>
+        const progressCircles = document.querySelectorAll(".progress-circle");
+
+        const progressObserver = new IntersectionObserver((entries) => {
+
+            entries.forEach((entry) => {
+
+                if (entry.isIntersecting) {
+
+                    const circle = entry.target;
+                    const percentage = Number(circle.dataset.percentage);
+                    const color = circle.dataset.color;
+
+                    const progressBar = circle.querySelector(".progress-bar");
+                    const progressValue = circle.querySelector(".progress-value");
+
+                    const circumference = 301.59;
+
+                    progressBar.style.stroke = color;
+
+                    progressBar.style.strokeDashoffset =
+                        circumference - (percentage / 100) * circumference;
+
+                    let currentValue = 0;
+
+                    const duration = 1800;
+                    const startTime = performance.now();
+
+                    function animateNumber(currentTime) {
+
+                        const progress = Math.min(
+                            (currentTime - startTime) / duration, 1
+                        );
+
+                        currentValue = Math.floor(progress * percentage);
+
+                        progressValue.textContent = currentValue + "%";
+
+                        if (progress < 1) {
+                            requestAnimationFrame(animateNumber);
+                        } else {
+                            progressValue.textContent = percentage + "%";
+                        }
+                    }
+
+                    requestAnimationFrame(animateNumber);
+
+                    progressObserver.unobserve(circle);
+                }
+
+            });
+
+        }, {
+            threshold: 0.4
+        });
+
+        progressCircles.forEach((circle) => {
+            progressObserver.observe(circle);
+        });
     </script>
 
 </body>
