@@ -1,0 +1,370 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Emergency and Critical Care | TechCare</title>
+
+    <link rel="stylesheet" th:href="@{/css/emergency-critical-care.css}">
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<header class="main-header">
+
+    <div class="logo">
+        <span>✚</span> TechCare
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="departmentSearch"
+               placeholder="Search emergency services...">
+        <span>⌕</span>
+    </div>
+
+    <nav class="navigation">
+        <a href="/">Home</a>
+        <a href="/#about">About Us</a>
+        <a href="/departments" class="active">Departments</a>
+        <a href="/#contact">Contact</a>
+        <a href="/appointment" class="appointment-btn">
+            Book Appointment
+        </a>
+    </nav>
+
+</header>
+
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+    <a href="/">Home</a>
+    <span>/</span>
+    <a href="/departments">Departments</a>
+    <span>/</span>
+    <span>Emergency and Critical Care</span>
+</div>
+
+
+<!-- Department Introduction -->
+<section class="department-intro">
+
+    <div class="intro-label">
+        EMERGENCY & CRITICAL CARE SERVICES
+    </div>
+
+    <h1>Emergency and Critical Care Department</h1>
+
+    <p>
+        Providing prompt medical attention, specialised emergency
+        treatment, and continuous monitoring for patients who need
+        urgent and critical healthcare. Our department focuses on
+        patient safety, timely intervention, and compassionate care.
+    </p>
+
+</section>
+
+
+<!-- Services Section -->
+<section class="services-section">
+
+    <div class="section-heading">
+
+        <span>OUR SPECIALISED SERVICES</span>
+
+        <h2>Explore Our Services</h2>
+
+        <p>
+            Discover our emergency and critical care services,
+            supporting patients who require immediate medical
+            attention and specialised monitoring.
+        </p>
+
+    </div>
+
+
+    <div class="services-grid" id="servicesGrid">
+
+
+        <!-- 1. Emergency Medicine -->
+        <div class="service-card">
+
+            <div class="service-icon">🚑</div>
+
+            <span class="service-number">01</span>
+
+            <h3>Emergency Medicine</h3>
+
+            <p>
+                Immediate assessment, diagnosis, and treatment
+                for patients experiencing sudden illnesses
+                and medical emergencies.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Emergency Medicine Specialist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Learn More <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 2. Intensive Care Unit -->
+        <div class="service-card">
+
+            <div class="service-icon">🏥</div>
+
+            <span class="service-number">02</span>
+
+            <h3>Intensive Care Unit (ICU)</h3>
+
+            <p>
+                Specialised care and continuous monitoring
+                for critically ill patients who require
+                advanced medical support.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Intensive Care Specialist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Learn More <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 3. Coronary Care Unit -->
+        <div class="service-card">
+
+            <div class="service-icon">❤️</div>
+
+            <span class="service-number">03</span>
+
+            <h3>Coronary Care Unit (CCU)</h3>
+
+            <p>
+                Specialised monitoring and treatment for
+                patients experiencing serious heart-related
+                conditions requiring close medical attention.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Cardiologist / Critical Care Specialist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Learn More <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 4. Neonatal Intensive Care Unit -->
+        <div class="service-card">
+
+            <div class="service-icon">👶</div>
+
+            <span class="service-number">04</span>
+
+            <h3>Neonatal Intensive Care Unit (NICU)</h3>
+
+            <p>
+                Advanced medical care and specialised
+                monitoring for premature and seriously
+                ill newborn babies.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Consultant Neonatologist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Learn More <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 5. High Dependency Unit -->
+        <div class="service-card">
+
+            <div class="service-icon">🩺</div>
+
+            <span class="service-number">05</span>
+
+            <h3>High Dependency Unit (HDU)</h3>
+
+            <p>
+                Enhanced monitoring and specialised
+                nursing care for patients who need
+                more support than a general ward provides.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Critical Care Specialist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Learn More <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 6. Accident and Trauma Care -->
+        <div class="service-card">
+
+            <div class="service-icon">🚨</div>
+
+            <span class="service-number">06</span>
+
+            <h3>Accident and Trauma Care</h3>
+
+            <p>
+                Assessment and medical treatment for
+                patients affected by accidents, injuries,
+                and other traumatic emergencies.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Trauma Surgeon</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Learn More <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 7. Anaesthesiology -->
+        <div class="service-card">
+
+            <div class="service-icon">💉</div>
+
+            <span class="service-number">07</span>
+
+            <h3>Anaesthesiology</h3>
+
+            <p>
+                Specialist care involving anaesthesia,
+                pain management, and patient monitoring
+                before, during, and after surgical procedures.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Consultant Anaesthesiologist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Learn More <span>→</span>
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="no-results" id="noResults">
+        No matching services found.
+    </div>
+
+</section>
+
+
+<!-- Emergency Notice -->
+<section class="emergency-notice">
+
+    <div class="emergency-icon">🚨</div>
+
+    <div>
+        <h2>Need Emergency Medical Assistance?</h2>
+
+        <p>
+            For a medical emergency, contact the hospital's
+            emergency service directly or seek immediate
+            emergency assistance. Do not wait for an online
+            appointment.
+        </p>
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+<footer class="page-footer">
+
+    <div class="footer-logo">
+        ✚ TechCare
+    </div>
+
+    <p>
+        Providing emergency support and specialised
+        critical care with compassion and dedication.
+    </p>
+
+    <span>© 2026 TechCare. All Rights Reserved.</span>
+
+</footer>
+
+
+<!-- Search Function -->
+<script>
+
+    const searchInput =
+        document.getElementById("departmentSearch");
+
+    const serviceCards =
+        document.querySelectorAll(".service-card");
+
+    const noResults =
+        document.getElementById("noResults");
+
+    searchInput.addEventListener("input", function () {
+
+        const searchText = this.value.toLowerCase().trim();
+
+        let visibleCount = 0;
+
+        serviceCards.forEach(function (card) {
+
+            const cardText = card.innerText.toLowerCase();
+
+            if (cardText.includes(searchText)) {
+
+                card.style.display = "flex";
+                visibleCount++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    });
+
+</script>
+
+</body>
+</html>

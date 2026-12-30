@@ -36,4 +36,9 @@ public class HomeController {
         return "diagnostic";
     }
 
+    @GetMapping("/emergency-critical-care")
+    public String emergencyCriticalCare() {
+        return "emergency-critical-care";
+    }
+
 }
