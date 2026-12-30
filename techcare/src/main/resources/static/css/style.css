@@ -741,3 +741,24 @@ body {
 .book-appointment-btn span {
     font-size: 19px;
 }
+
+
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-left: 10px;
+}
+
+.admin-link {
+    color: #dc3545;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    transition: color 0.3s ease;
+}
+
+.admin-link:hover {
+    color: #a71d2a;
+}
