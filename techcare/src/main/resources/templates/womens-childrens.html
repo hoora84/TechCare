@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Women's and Children's Department | TechCare</title>
+
+    <link rel="stylesheet" th:href="@{/css/womens-childrens.css}">
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<header class="main-header">
+
+    <div class="logo">
+        <span>✚</span> TechCare
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="departmentSearch"
+               placeholder="Search women's and children's services...">
+        <span>⌕</span>
+    </div>
+
+    <nav class="navigation">
+        <a href="/">Home</a>
+        <a href="/#about">About Us</a>
+        <a href="/departments" class="active">Departments</a>
+        <a href="/#contact">Contact</a>
+        <a href="/appointment" class="appointment-btn">Book Appointment</a>
+    </nav>
+
+</header>
+
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+    <a href="/">Home</a>
+    <span> / </span>
+    <a href="/departments">Departments</a>
+    <span> / </span>
+    <span>Women's and Children's Department</span>
+</div>
+
+
+<!-- Page Introduction -->
+<section class="department-intro">
+
+    <div class="intro-label">
+        WOMEN'S & CHILDREN'S HEALTHCARE
+    </div>
+
+    <h1>Women's and Children's Department</h1>
+
+    <p>
+        Providing compassionate and specialised healthcare for women,
+        mothers, newborn babies, and children through every stage of life.
+        Our services focus on maternal health, child development,
+        reproductive care, and family well-being.
+    </p>
+
+</section>
+
+
+<!-- Services Section -->
+<section class="services-section">
+
+    <div class="section-heading">
+        <span>OUR SPECIALISED SERVICES</span>
+        <h2>Explore Our Services</h2>
+        <p>
+            Discover our specialised medical services dedicated to
+            women's health, pregnancy, newborns, and children's care.
+        </p>
+    </div>
+
+
+    <div class="services-grid" id="servicesGrid">
+
+        <!-- 1. Obstetrics -->
+        <div class="service-card">
+
+            <div class="service-icon">🤰</div>
+
+            <span class="service-number">01</span>
+
+            <h3>Obstetrics</h3>
+
+            <p>
+                Medical care for women throughout pregnancy,
+                childbirth, and the period after delivery.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Consultant Obstetrician</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 2. Gynaecology -->
+        <div class="service-card">
+
+            <div class="service-icon">🌸</div>
+
+            <span class="service-number">02</span>
+
+            <h3>Gynaecology</h3>
+
+            <p>
+                Specialised healthcare for the female reproductive
+                system, menstrual health, and related conditions.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Consultant Gynaecologist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 3. Paediatrics -->
+        <div class="service-card">
+
+            <div class="service-icon">🧸</div>
+
+            <span class="service-number">03</span>
+
+            <h3>Paediatrics</h3>
+
+            <p>
+                Comprehensive medical care for infants, children,
+                and adolescents, supporting healthy growth and development.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Consultant Paediatrician</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 4. Neonatology -->
+        <div class="service-card">
+
+            <div class="service-icon">👶</div>
+
+            <span class="service-number">04</span>
+
+            <h3>Neonatology</h3>
+
+            <p>
+                Specialised medical care for newborn babies,
+                including premature and medically vulnerable infants.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Consultant Neonatologist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 5. Fertility and Reproductive Medicine -->
+        <div class="service-card">
+
+            <div class="service-icon">💗</div>
+
+            <span class="service-number">05</span>
+
+            <h3>Fertility and Reproductive Medicine</h3>
+
+            <p>
+                Assessment and medical care related to fertility,
+                reproductive health, and difficulties becoming pregnant.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Fertility Specialist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 6. Maternal and Fetal Medicine -->
+        <div class="service-card">
+
+            <div class="service-icon">🩺</div>
+
+            <span class="service-number">06</span>
+
+            <h3>Maternal and Fetal Medicine</h3>
+
+            <p>
+                Specialist monitoring and care for pregnancies
+                requiring additional attention to maternal health
+                and fetal development.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Maternal-Fetal Medicine Specialist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation <span>→</span>
+            </a>
+
+        </div>
+
+    </div>
+
+    <div class="no-results" id="noResults">
+        No matching services found.
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+<footer class="page-footer">
+
+    <div class="footer-logo">✚ TechCare</div>
+
+    <p>
+        Caring for women, mothers, newborns, and children
+        with compassion and excellence.
+    </p>
+
+    <span>© 2026 TechCare. All Rights Reserved.</span>
+
+</footer>
+
+
+<!-- Search Function -->
+<script>
+
+    const searchInput = document.getElementById("departmentSearch");
+    const serviceCards = document.querySelectorAll(".service-card");
+    const noResults = document.getElementById("noResults");
+
+    searchInput.addEventListener("input", function () {
+
+        const searchText = this.value.toLowerCase().trim();
+
+        let visibleCount = 0;
+
+        serviceCards.forEach(function (card) {
+
+            const cardText = card.innerText.toLowerCase();
+
+            if (cardText.includes(searchText)) {
+
+                card.style.display = "flex";
+                visibleCount++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    });
+
+</script>
+
+</body>
+</html>

@@ -26,4 +26,9 @@ public class HomeController {
         return "surgical";
     }
 
+    @GetMapping("/womens-childrens")
+    public String womensChildrens() {
+        return "womens-childrens";
+    }
+
 }
