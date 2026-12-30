@@ -41,4 +41,9 @@ public class HomeController {
         return "emergency-critical-care";
     }
 
+    @GetMapping("/other-specialists")
+    public String otherSpecialists() {
+        return "other-specialists";
+    }
+
 }
