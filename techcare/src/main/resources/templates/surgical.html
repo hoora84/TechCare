@@ -1,0 +1,523 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Surgical Department | TechCare</title>
+
+    <link rel="stylesheet" th:href="@{/css/surgical.css}">
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="surgical-header">
+
+    <a href="/" class="logo">
+        <span>✚</span> TechCare
+    </a>
+
+    <div class="header-search">
+        <span>⌕</span>
+        <input
+            type="text"
+            id="serviceSearch"
+            placeholder="Search surgical services...">
+    </div>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/#about">About Us</a>
+        <a href="/departments" class="active">Departments</a>
+        <a href="/#contact">Contact</a>
+        <a href="/appointment" class="appointment-btn">
+            Book Appointment
+        </a>
+    </nav>
+
+</header>
+
+
+<!-- PAGE INTRODUCTION -->
+<section class="surgical-hero">
+
+    <div class="breadcrumb">
+        <a href="/">Home</a>
+        <span>/</span>
+        <a href="/departments">Departments</a>
+        <span>/</span>
+        <span>Surgical Department</span>
+    </div>
+
+    <span class="hero-label">ADVANCED SURGICAL CARE</span>
+
+    <h1>Surgical Department</h1>
+
+    <p>
+        At TechCare, our Surgical Department provides specialised
+        surgical services through skilled surgeons, modern
+        facilities and a commitment to patient-centred care.
+        Explore our surgical specialities and meet our specialists.
+    </p>
+
+</section>
+
+
+<!-- SURGICAL SERVICES -->
+<main class="surgical-main">
+
+    <div class="section-heading">
+
+        <div>
+            <span class="section-label">OUR SURGICAL SPECIALITIES</span>
+
+            <h2>Explore Our Surgical Services</h2>
+
+            <p>
+                Learn about our surgical specialities and the
+                experienced professionals who provide surgical care.
+            </p>
+        </div>
+
+        <div class="service-count">
+            <strong>13</strong>
+            <span>Surgical Specialities</span>
+        </div>
+
+    </div>
+
+
+    <!-- SERVICE CARDS -->
+    <div class="surgical-grid" id="surgicalGrid">
+
+
+        <!-- 01 GENERAL SURGERY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">✚</div>
+                <span class="service-number">01</span>
+            </div>
+
+            <h3>General Surgery</h3>
+
+            <p>
+                Surgical assessment and treatment for conditions
+                involving the abdomen, digestive system and other
+                general surgical conditions.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant General Surgeon</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+
+        <!-- 02 CARDIOTHORACIC SURGERY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">♡</div>
+                <span class="service-number">02</span>
+            </div>
+
+            <h3>Cardiothoracic Surgery</h3>
+
+            <p>
+                Specialised surgical care involving the heart,
+                lungs and other structures within the chest.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Cardiothoracic Surgeon</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+
+        <!-- 03 NEUROSURGERY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">◎</div>
+                <span class="service-number">03</span>
+            </div>
+
+            <h3>Neurosurgery</h3>
+
+            <p>
+                Surgical treatment of conditions affecting
+                the brain, spinal cord and nervous system.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Neurosurgeon</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+
+        <!-- 04 ORTHOPAEDIC SURGERY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">♧</div>
+                <span class="service-number">04</span>
+            </div>
+
+            <h3>Orthopaedic Surgery</h3>
+
+            <p>
+                Surgical care for bones, joints, muscles,
+                ligaments and musculoskeletal conditions.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Orthopaedic Surgeon</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+
+        <!-- 05 PLASTIC SURGERY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">✿</div>
+                <span class="service-number">05</span>
+            </div>
+
+            <h3>Plastic Surgery</h3>
+
+            <p>
+                Reconstructive surgical services for injuries,
+                congenital conditions and tissue reconstruction.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Plastic Surgeon</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+
+        <!-- 06 VASCULAR SURGERY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">♡</div>
+                <span class="service-number">06</span>
+            </div>
+
+            <h3>Vascular Surgery</h3>
+
+            <p>
+                Surgical management of conditions affecting
+                arteries, veins and blood circulation.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Vascular Surgeon</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+
+        <!-- 07 UROLOGY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">✚</div>
+                <span class="service-number">07</span>
+            </div>
+
+            <h3>Urology</h3>
+
+            <p>
+                Surgical care for the urinary system and
+                male reproductive system conditions.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Urologist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+
+        <!-- 08 PAEDIATRIC SURGERY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">♧</div>
+                <span class="service-number">08</span>
+            </div>
+
+            <h3>Paediatric Surgery</h3>
+
+            <p>
+                Specialised surgical assessment and treatment
+                for infants, children and young patients.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Paediatric Surgeon</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+
+        <!-- 09 ENT SURGERY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">◉</div>
+                <span class="service-number">09</span>
+            </div>
+
+            <h3>ENT Surgery</h3>
+
+            <p>
+                Surgical care for conditions involving the
+                ear, nose, throat and related structures.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant ENT Surgeon</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+
+        <!-- 10 OPHTHALMIC SURGERY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">◎</div>
+                <span class="service-number">10</span>
+            </div>
+
+            <h3>Ophthalmic Surgery</h3>
+
+            <p>
+                Specialised surgical treatment for eye
+                conditions and vision-related disorders.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Ophthalmologist</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+
+        <!-- 11 ORAL AND MAXILLOFACIAL SURGERY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">✧</div>
+                <span class="service-number">11</span>
+            </div>
+
+            <h3>Oral and Maxillofacial Surgery</h3>
+
+            <p>
+                Surgical treatment involving the mouth,
+                jaws, face and related structures.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Oral and Maxillofacial Surgeon</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+
+        <!-- 12 COLORECTAL SURGERY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">✚</div>
+                <span class="service-number">12</span>
+            </div>
+
+            <h3>Colorectal Surgery</h3>
+
+            <p>
+                Surgical care for conditions affecting
+                the colon, rectum and anus.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Colorectal Surgeon</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+
+        <!-- 13 TRANSPLANT SURGERY -->
+        <article class="service-card">
+
+            <div class="service-top">
+                <div class="service-icon">♡</div>
+                <span class="service-number">13</span>
+            </div>
+
+            <h3>Transplant Surgery</h3>
+
+            <p>
+                Specialised surgical services involving
+                organ transplantation and transplant care.
+            </p>
+
+            <div class="doctor-box">
+                <span class="doctor-label">RECOMMENDED SPECIALIST</span>
+                <h4>Dr. [Doctor Name]</h4>
+                <span>Consultant Transplant Surgeon</span>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation →
+            </a>
+
+        </article>
+
+    </div>
+
+    <p id="noResults" class="no-results" hidden>
+        No surgical services found. Please try another search.
+    </p>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="surgical-footer">
+
+    <h2>✚ TechCare</h2>
+
+    <p>
+        Committed to compassionate care and surgical excellence.
+    </p>
+
+    <span>© 2026 TechCare. All rights reserved.</span>
+
+</footer>
+
+
+<!-- SEARCH FUNCTION -->
+<script>
+
+    const searchInput =
+        document.getElementById("serviceSearch");
+
+    const cards =
+        document.querySelectorAll(".service-card");
+
+    const noResults =
+        document.getElementById("noResults");
+
+    searchInput.addEventListener("input", function () {
+
+        const searchText = this.value.toLowerCase().trim();
+
+        let visibleCount = 0;
+
+        cards.forEach(function (card) {
+
+            const content = card.textContent.toLowerCase();
+
+            const matches = content.includes(searchText);
+
+            card.style.display = matches ? "" : "none";
+
+            if (matches) {
+                visibleCount++;
+            }
+
+        });
+
+        noResults.hidden = visibleCount !== 0;
+
+    });
+
+</script>
+
+</body>
+</html>

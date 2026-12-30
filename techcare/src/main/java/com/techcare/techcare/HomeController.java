@@ -21,4 +21,9 @@ public class HomeController {
         return "medical";
     }
 
+    @GetMapping("/surgical")
+    public String surgical() {
+        return "surgical";
+    }
+
 }
