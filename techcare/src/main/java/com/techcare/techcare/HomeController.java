@@ -31,4 +31,9 @@ public class HomeController {
         return "womens-childrens";
     }
 
+    @GetMapping("/diagnostic")
+    public String diagnostic() {
+        return "diagnostic";
+    }
+
 }

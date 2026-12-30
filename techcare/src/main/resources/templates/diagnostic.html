@@ -1,0 +1,378 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Diagnostic Department | TechCare</title>
+
+    <link rel="stylesheet" th:href="@{/css/diagnostic.css}">
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<header class="main-header">
+
+    <div class="logo">
+        <span>✚</span> TechCare
+    </div>
+
+    <div class="search-box">
+        <input type="text" id="departmentSearch"
+               placeholder="Search diagnostic services...">
+        <span>⌕</span>
+    </div>
+
+    <nav class="navigation">
+        <a href="/">Home</a>
+        <a href="/#about">About Us</a>
+        <a href="/departments" class="active">Departments</a>
+        <a href="/#contact">Contact</a>
+        <a href="/appointment" class="appointment-btn">
+            Book Appointment
+        </a>
+    </nav>
+
+</header>
+
+
+<!-- Breadcrumb -->
+<div class="breadcrumb">
+    <a href="/">Home</a>
+    <span>/</span>
+    <a href="/departments">Departments</a>
+    <span>/</span>
+    <span>Diagnostic Department</span>
+</div>
+
+
+<!-- Introduction -->
+<section class="department-intro">
+
+    <div class="intro-label">
+        DIAGNOSTIC & LABORATORY SERVICES
+    </div>
+
+    <h1>Diagnostic Department</h1>
+
+    <p>
+        At TechCare, our Diagnostic Department provides a wide range
+        of laboratory testing, medical imaging, and specialised
+        diagnostic services to support accurate medical assessment
+        and effective patient care.
+    </p>
+
+</section>
+
+
+<!-- Diagnostic Services -->
+<section class="services-section">
+
+    <div class="section-heading">
+
+        <span>OUR DIAGNOSTIC SERVICES</span>
+
+        <h2>Explore Our Services</h2>
+
+        <p>
+            Discover our specialised diagnostic services
+            supporting doctors and patients through reliable
+            medical investigations and testing.
+        </p>
+
+    </div>
+
+
+    <div class="services-grid" id="servicesGrid">
+
+
+        <!-- 1. Radiology -->
+        <div class="service-card">
+
+            <div class="service-icon">🩻</div>
+
+            <span class="service-number">01</span>
+
+            <h3>Radiology</h3>
+
+            <p>
+                Diagnostic services using medical imaging
+                techniques to help identify and assess
+                different medical conditions.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Consultant Radiologist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 2. Laboratory Services -->
+        <div class="service-card">
+
+            <div class="service-icon">🧪</div>
+
+            <span class="service-number">02</span>
+
+            <h3>Laboratory Services</h3>
+
+            <p>
+                Medical laboratory testing of blood, urine,
+                and other clinical samples to support
+                diagnosis and patient monitoring.
+            </p>
+
+            <div class="specialist">
+                <span>LABORATORY PROFESSIONAL</span>
+                <h4>Medical Laboratory Scientist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 3. Pathology -->
+        <div class="service-card">
+
+            <div class="service-icon">🔬</div>
+
+            <span class="service-number">03</span>
+
+            <h3>Pathology</h3>
+
+            <p>
+                Examination of tissues, cells, and clinical
+                samples to understand diseases and support
+                medical diagnosis.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Consultant Pathologist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 4. Microbiology -->
+        <div class="service-card">
+
+            <div class="service-icon">🦠</div>
+
+            <span class="service-number">04</span>
+
+            <h3>Microbiology</h3>
+
+            <p>
+                Laboratory investigation of microorganisms
+                such as bacteria, viruses, and fungi to
+                support the diagnosis of infections.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Consultant Microbiologist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 5. Nuclear Medicine -->
+        <div class="service-card">
+
+            <div class="service-icon">⚛️</div>
+
+            <span class="service-number">05</span>
+
+            <h3>Nuclear Medicine</h3>
+
+            <p>
+                Specialised medical services using small
+                amounts of radioactive materials for
+                diagnostic imaging and selected treatments.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Nuclear Medicine Specialist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 6. Medical Imaging -->
+        <div class="service-card">
+
+            <div class="service-icon">📷</div>
+
+            <span class="service-number">06</span>
+
+            <h3>Medical Imaging</h3>
+
+            <p>
+                Imaging examinations such as ultrasound,
+                X-ray, CT, and MRI to help doctors
+                assess internal structures of the body.
+            </p>
+
+            <div class="specialist">
+                <span>IMAGING PROFESSIONAL</span>
+                <h4>Medical Imaging Specialist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 7. Clinical Biochemistry -->
+        <div class="service-card">
+
+            <div class="service-icon">🧬</div>
+
+            <span class="service-number">07</span>
+
+            <h3>Clinical Biochemistry</h3>
+
+            <p>
+                Laboratory analysis of chemical substances
+                in body fluids to assess organ function
+                and support medical diagnosis.
+            </p>
+
+            <div class="specialist">
+                <span>LABORATORY SPECIALIST</span>
+                <h4>Clinical Biochemist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation <span>→</span>
+            </a>
+
+        </div>
+
+
+        <!-- 8. Blood Bank and Transfusion Services -->
+        <div class="service-card">
+
+            <div class="service-icon">🩸</div>
+
+            <span class="service-number">08</span>
+
+            <h3>Blood Bank and Transfusion Services</h3>
+
+            <p>
+                Blood grouping, compatibility testing,
+                blood component preparation, storage,
+                and transfusion support services.
+            </p>
+
+            <div class="specialist">
+                <span>CONSULTANT SPECIALIST</span>
+                <h4>Transfusion Medicine Specialist</h4>
+            </div>
+
+            <a href="/appointment" class="service-link">
+                Book Consultation <span>→</span>
+            </a>
+
+        </div>
+
+
+    </div>
+
+
+    <div class="no-results" id="noResults">
+        No matching diagnostic services found.
+    </div>
+
+</section>
+
+
+<!-- Footer -->
+<footer class="page-footer">
+
+    <div class="footer-logo">
+        ✚ TechCare
+    </div>
+
+    <p>
+        Supporting better healthcare through reliable
+        diagnostic and laboratory services.
+    </p>
+
+    <span>© 2026 TechCare. All Rights Reserved.</span>
+
+</footer>
+
+
+<!-- Search Function -->
+<script>
+
+    const searchInput =
+        document.getElementById("departmentSearch");
+
+    const serviceCards =
+        document.querySelectorAll(".service-card");
+
+    const noResults =
+        document.getElementById("noResults");
+
+    searchInput.addEventListener("input", function () {
+
+        const searchText = this.value.toLowerCase().trim();
+
+        let visibleCount = 0;
+
+        serviceCards.forEach(function (card) {
+
+            const cardText = card.innerText.toLowerCase();
+
+            if (cardText.includes(searchText)) {
+
+                card.style.display = "flex";
+                visibleCount++;
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+        noResults.style.display =
+            visibleCount === 0 ? "block" : "none";
+
+    });
+
+</script>
+
+</body>
+</html>
