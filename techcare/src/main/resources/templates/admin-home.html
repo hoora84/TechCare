@@ -50,12 +50,135 @@
 
     </header>
 
-    <!-- Dashboard content will be added later -->
+    
+        <div class="admin-layout">
 
-    <main class="admin-content">
-        <h1>Welcome to TechCare</h1>
-        <p>Your Super Admin area.</p>
-    </main>
+            <!-- LEFT SIDEBAR -->
+            <aside class="admin-sidebar">
+
+                <!-- Sidebar Heading -->
+                <div class="sidebar-heading">
+                    <span>MAIN MENU</span>
+                </div>
+
+                <!-- Main Menu -->
+                <nav class="sidebar-menu">
+
+                    <a href="/admin/home" class="sidebar-link active">
+                        <i data-lucide="layout-dashboard"></i>
+                        <span>Dashboard</span>
+                    </a>
+
+                    <a href="/admin/appointments" class="sidebar-link">
+                        <i data-lucide="calendar-check"></i>
+                        <span>Appointments</span>
+                    </a>
+
+                    <a href="/admin/patients" class="sidebar-link">
+                        <i data-lucide="users"></i>
+                        <span>Patients</span>
+                    </a>
+
+                    <a href="/admin/doctors" class="sidebar-link">
+                        <i data-lucide="stethoscope"></i>
+                        <span>Doctors</span>
+                    </a>
+
+                    <a href="/admin/departments" class="sidebar-link">
+                        <i data-lucide="building-2"></i>
+                        <span>Departments</span>
+                    </a>
+
+                    <a href="/admin/doctor-schedules" class="sidebar-link">
+                        <i data-lucide="calendar-clock"></i>
+                        <span>Doctor Schedules</span>
+                    </a>
+
+                    <a href="/admin/staff" class="sidebar-link">
+                        <i data-lucide="user-cog"></i>
+                        <span>Staff Management</span>
+                    </a>
+
+                    <a href="/admin/services" class="sidebar-link">
+                        <i data-lucide="heart-pulse"></i>
+                        <span>Services & Facilities</span>
+                    </a>
+
+                    <a href="/admin/reports" class="sidebar-link">
+                        <i data-lucide="chart-column"></i>
+                        <span>Reports & Analytics</span>
+                    </a>
+
+                    <a href="/admin/website" class="sidebar-link">
+                        <i data-lucide="globe"></i>
+                        <span>Website Management</span>
+                    </a>
+
+                </nav>
+
+                <!-- System Section -->
+                <div class="sidebar-heading system-heading">
+                    <span>SYSTEM</span>
+                </div>
+
+                <nav class="sidebar-menu">
+
+                    <a href="/admin/roles" class="sidebar-link">
+                        <i data-lucide="shield-check"></i>
+                        <span>Roles & Permissions</span>
+                    </a>
+
+                    <a href="/admin/notifications" class="sidebar-link">
+                        <i data-lucide="bell"></i>
+                        <span>Notifications</span>
+                    </a>
+
+                    <a href="/admin/settings" class="sidebar-link">
+                        <i data-lucide="settings"></i>
+                        <span>Settings</span>
+                    </a>
+
+                    <a href="/admin/activity-logs" class="sidebar-link">
+                        <i data-lucide="clipboard-list"></i>
+                        <span>Activity Logs</span>
+                    </a>
+
+                </nav>
+
+                <!-- Logout -->
+                <div class="sidebar-logout">
+
+                    <form th:action="@{/staff/logout}" method="post">
+
+                        <button type="submit" class="logout-button">
+                            <i data-lucide="log-out"></i>
+                            <span>Logout</span>
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </aside>
+
+            <!-- RIGHT CONTENT AREA -->
+            <main class="admin-content">
+
+                <h1>Welcome to TechCare</h1>
+
+                <p>Your Super Admin area.</p>
+
+            </main>
+
+        </div>
+
+        <!-- Lucide Icons -->
+        <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+        <script>
+            lucide.createIcons();
+        </script>
+
 
 </body>
 </html>
