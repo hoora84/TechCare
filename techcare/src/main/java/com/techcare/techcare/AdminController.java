@@ -1,13 +1,20 @@
+
 package com.techcare.techcare;
 
+import java.security.Principal;
+
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 
 @Controller
 public class AdminController {
 
     @GetMapping("/admin/home")
-    public String adminHome() {
+    public String adminHome(Principal principal, Model model) {
+
+        model.addAttribute("adminName", principal.getName());
+
         return "admin-home";
     }
 }

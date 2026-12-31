@@ -1,17 +1,61 @@
+
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
 <head>
-    <title>TechCare - Login Successful</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TechCare | Super Admin</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
 </head>
+
 <body>
 
-    <h1>Welcome to TechCare Super Admin</h1>
+    <!-- Top Navigation -->
+    <header class="admin-navbar">
 
-    <p>You have successfully logged in.</p>
+        <!-- Left: TechCare Logo -->
+        <div class="nav-brand">
+            <div class="brand-icon">✚</div>
+            <h2>TechCare</h2>
+        </div>
 
-    <form th:action="@{/staff/logout}" method="post">
-        <button type="submit">Logout</button>
-    </form>
+        <!-- Center: Search Bar -->
+        <div class="nav-search">
+            <i class="search-icon">⌕</i>
+
+            <input
+                type="search"
+                placeholder="Search anything..."
+                aria-label="Search dashboard">
+        </div>
+
+        <!-- Right: Admin Profile -->
+        <div class="admin-profile">
+
+            <img
+                th:src="@{/images/admin-profile.jpg}"
+                src="/images/admin-profile.jpg"
+                alt="TechCare hospital profile"
+                class="profile-image">
+
+            <div class="profile-details">
+                <h4 th:text="${adminName}">Super Admin</h4>
+                <span>Super Administrator</span>
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- Dashboard content will be added later -->
+
+    <main class="admin-content">
+        <h1>Welcome to TechCare</h1>
+        <p>Your Super Admin area.</p>
+    </main>
 
 </body>
 </html>
