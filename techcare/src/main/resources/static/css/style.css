@@ -751,14 +751,17 @@ body {
     margin-left: 10px;
 }
 
-.admin-link {
+.staff-login-link {
     color: #dc3545;
     text-decoration: none;
-    font-weight: 600;
     font-size: 15px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
     transition: color 0.3s ease;
 }
 
-.admin-link:hover {
+.staff-login-link:hover {
     color: #a71d2a;
 }

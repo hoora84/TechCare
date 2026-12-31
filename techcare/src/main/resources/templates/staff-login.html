@@ -1,0 +1,167 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Super Staff Login | TechCare</title>
+
+    <link rel="stylesheet" th:href="@{/css/staff-login.css}">
+</head>
+
+<body>
+
+    <div class="background-shape shape-one"></div>
+    <div class="background-shape shape-two"></div>
+
+    <main class="login-wrapper">
+
+        <div class="login-card">
+
+            <!-- TechCare Logo -->
+            <div class="logo">
+                <div class="logo-icon">✚</div>
+                <h2>TechCare</h2>
+            </div>
+
+            <!-- Login Heading -->
+            <div class="login-heading">
+                <h1>Super Staff Portal</h1>
+                <p>
+                    Welcome back! Sign in to access the
+                    TechCare management system.
+                </p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="staffLoginForm">
+
+                <!-- Email -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+
+                    <div class="input-wrapper">
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="username"
+                            required>
+                    </div>
+                </div>
+
+                <!-- Password -->
+                <div class="form-group">
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Enter your password"
+                            autocomplete="current-password"
+                            required>
+
+                        <button
+                            type="button"
+                            class="password-toggle"
+                            id="togglePassword"
+                            aria-label="Show password">
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Remember Me and Forgot Password -->
+                <div class="form-options">
+
+                    <label class="remember-me">
+                        <input type="checkbox" id="rememberMe">
+                        Remember me
+                    </label>
+
+                    <a href="/staff/forgot-password"
+                       class="forgot-password">
+                        Forgot Password?
+                    </a>
+
+                </div>
+
+                <!-- Login Button -->
+                <button type="submit" class="login-button">
+                    Sign In
+                </button>
+
+            </form>
+
+            <!-- Footer -->
+            <div class="login-footer">
+                <p>Secure access for authorised TechCare staff.</p>
+                <p>© 2026 TechCare Hospital. All rights reserved.</p>
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- Password Visibility Script -->
+    <script>
+        const passwordInput =
+            document.getElementById("password");
+
+        const toggleButton =
+            document.getElementById("togglePassword");
+
+        const eyeIcon = `
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 12s3.5-7 10-7 10 7 10 7
+                         -3.5 7-10 7-10-7-10-7z"/>
+                <circle cx="12" cy="12" r="3"/>
+            </svg>`;
+
+        const eyeOffIcon = `
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2"
+                 stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 3l18 18"/>
+                <path d="M10.6 10.6a2 2 0 0 0 2.8 2.8"/>
+                <path d="M9.9 5.2A10.7 10.7 0 0 1 12 5
+                         c6.5 0 10 7 10 7
+                         a16 16 0 0 1-3.1 3.8"/>
+                <path d="M6.2 6.2C3.5 8 2 12 2 12
+                         s3.5 7 10 7a10.5 10.5 0 0 0 4-.8"/>
+            </svg>`;
+
+        toggleButton.innerHTML = eyeIcon;
+
+        toggleButton.addEventListener("click", function () {
+
+            const isPassword =
+                passwordInput.type === "password";
+
+            passwordInput.type =
+                isPassword ? "text" : "password";
+
+            toggleButton.innerHTML =
+                isPassword ? eyeOffIcon : eyeIcon;
+
+            toggleButton.setAttribute(
+                "aria-label",
+                isPassword ? "Hide password" : "Show password"
+            );
+        });
+
+        // Authentication will be connected later.
+        document.getElementById("staffLoginForm")
+            .addEventListener("submit", function(event) {
+                event.preventDefault();
+                alert("Staff authentication has not been connected yet.");
+            });
+    </script>
+
+</body>
+</html>

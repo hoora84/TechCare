@@ -41,15 +41,16 @@
 
         <div class="nav-actions">
 
-                <a href="/appointment" class="appointment-btn">
-                    Book Appointment
-                </a>
+    <a href="/appointment" class="appointment-btn">
+        Book Appointment
+    </a>
 
-                <a href="/admin/login" class="admin-link">
-                    Admin
-                </a>
+    <a href="/staff/login" class="staff-login-link">
+        <i class="fas fa-user-shield"></i>
+        Staff Login
+    </a>
 
-        </div>
+</div>
 
     </nav>
 
@@ -374,6 +375,22 @@
 
         progressCircles.forEach((circle) => {
             progressObserver.observe(circle);
+        });
+    </script>
+
+    <script>
+        const adminBtn = document.getElementById("adminDropdownBtn");
+        const adminMenu = document.getElementById("adminDropdownMenu");
+
+        adminBtn.addEventListener("click", function (event) {
+            event.stopPropagation();
+            adminMenu.classList.toggle("show");
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!event.target.closest(".admin-dropdown")) {
+                adminMenu.classList.remove("show");
+            }
         });
     </script>
 

@@ -46,4 +46,9 @@ public class HomeController {
         return "other-specialists";
     }
 
+    @GetMapping("/staff/login")
+    public String staffLogin() {
+        return "staff-login";
+    }
+
 }
