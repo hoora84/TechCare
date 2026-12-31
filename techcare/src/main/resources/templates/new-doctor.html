@@ -263,6 +263,169 @@
 
                 </div>
 
+
+                <!-- DOCTOR BASIC DETAILS -->
+                <div class="doctor-details-grid">
+
+                    <!-- Doctor ID -->
+                    <div class="doctor-form-group">
+                        <label for="doctorId">Doctor ID</label>
+                        <input
+                            type="text"
+                            id="doctorId"
+                            name="doctorId"
+                            placeholder="Enter doctor ID">
+                    </div>
+
+                    <!-- First Name -->
+                    <div class="doctor-form-group">
+                        <label for="firstName">First Name</label>
+                        <input
+                            type="text"
+                            id="firstName"
+                            name="firstName"
+                            placeholder="Enter first name">
+                    </div>
+
+                    <!-- Last Name -->
+                    <div class="doctor-form-group">
+                        <label for="lastName">Last Name</label>
+                        <input
+                            type="text"
+                            id="lastName"
+                            name="lastName"
+                            placeholder="Enter last name">
+                    </div>
+
+                    <!-- Department -->
+                    <div class="doctor-form-group">
+                        <label for="department">Department</label>
+
+                        <select id="department" name="department">
+                            <option value="Medical Department">Medical Department</option>
+                            <option value="Surgical Department">Surgical Department</option>
+                            <option value="Women's and Children's Department">
+                                Women's and Children's Department
+                            </option>
+                            <option value="Diagnostic Department">Diagnostic Department</option>
+                            <option value="Emergency and Critical Care Department">
+                                Emergency and Critical Care Department
+                            </option>
+                            <option value="Other Specialist Departments">
+                                Other Specialist Departments
+                            </option>
+                        </select>
+                    </div>
+
+                    <!-- Specialist -->
+                    <div class="doctor-form-group">
+                        <label for="specialist">Specialist</label>
+                        <input type="text"
+                            id="specialist"
+                            name="specialist"
+                            placeholder="Enter specialist">
+                    </div>
+
+                    <!-- Consultation Fees -->
+                    <div class="doctor-form-group">
+                        <label for="fees">Consultation Fees</label>
+
+                        <div class="input-with-prefix">
+                            <span>LKR</span>
+                            <input
+                                type="number"
+                                id="fees"
+                                name="fees"
+                                placeholder="Enter consultation fees"
+                                min="0">
+                        </div>
+                    </div>
+
+                    <!-- Phone Number -->
+                    <div class="doctor-form-group">
+                        <label for="phoneNumber">Phone Number</label>
+                        <input
+                            type="tel"
+                            id="phoneNumber"
+                            name="phoneNumber"
+                            placeholder="Enter phone number">
+                    </div>
+
+                    <!-- Email Address -->
+                    <div class="doctor-form-group">
+                        <label for="emailAddress">Email Address</label>
+                        <input
+                            type="email"
+                            id="emailAddress"
+                            name="emailAddress"
+                            placeholder="Enter email address">
+                    </div>
+
+                    <!-- DOB -->
+                    <div class="doctor-form-group">
+                        <label for="dob">DOB</label>
+                        <input
+                            type="date"
+                            id="dob"
+                            name="dob">
+                    </div>
+
+                    <!-- Gender -->
+                    <div class="doctor-form-group">
+                        <label for="gender">Gender</label>
+
+                        <select id="gender" name="gender">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+
+                    <!-- Registration Number -->
+                    <div class="doctor-form-group">
+                        <label for="registrationNumber">Registration Number</label>
+                        <input
+                            type="text"
+                            id="registrationNumber"
+                            name="registrationNumber"
+                            placeholder="Enter registration number">
+                    </div>
+
+                    <!-- Known Languages -->
+                    <div class="doctor-form-group">
+                        <label for="knownLanguages">Known Languages</label>
+
+                        <div class="language-select-container">
+                            <input type="text"
+                                id="knownLanguages"
+                                placeholder="Select known languages"
+                                readonly>
+
+                            <div class="language-dropdown" id="languageDropdown">
+                                <label>
+                                    <input type="checkbox" value="English">
+                                    English
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" value="Tamil">
+                                    Tamil
+                                </label>
+
+                                <label>
+                                    <input type="checkbox" value="Sinhala">
+                                    Sinhala
+                                </label>
+                            </div>
+                        </div>
+
+                        <input type="hidden" id="selectedLanguages"
+                            name="knownLanguages">
+                    </div>
+
+                </div>
+
+
             </section>
 
 
@@ -369,22 +532,22 @@
 
         });
 
-// Remove selected image
-removeImageButton.addEventListener("click", function () {
+        // Remove selected image
+        removeImageButton.addEventListener("click", function () {
 
-    if (selectedImageUrl) {
-        URL.revokeObjectURL(selectedImageUrl);
-        selectedImageUrl = null;
-    }
+            if (selectedImageUrl) {
+                URL.revokeObjectURL(selectedImageUrl);
+                selectedImageUrl = null;
+            }
 
-    imagePreview.src = "";
-    imagePreview.hidden = true;
+            imagePreview.src = "";
+            imagePreview.hidden = true;
 
-    imagePlaceholder.style.display = "flex";
+            imagePlaceholder.style.display = "flex";
 
-    imageInput.value = "";
+            imageInput.value = "";
 
-});
+        });
 
 
         removeImageButton.addEventListener("click", function () {
@@ -401,6 +564,37 @@ removeImageButton.addEventListener("click", function () {
 
             imageInput.value = "";
 
+        });
+
+
+        const languageInput = document.getElementById("knownLanguages");
+        const languageDropdown = document.getElementById("languageDropdown");
+        const selectedLanguages = document.getElementById("selectedLanguages");
+
+        languageInput.addEventListener("click", function () {
+            languageDropdown.classList.toggle("show");
+        });
+
+        const languageCheckboxes = languageDropdown.querySelectorAll(
+            'input[type="checkbox"]'
+        );
+
+        languageCheckboxes.forEach(function (checkbox) {
+            checkbox.addEventListener("change", function () {
+
+                const selected = Array.from(languageCheckboxes)
+                    .filter(item => item.checked)
+                    .map(item => item.value);
+
+                languageInput.value = selected.join(", ");
+                selectedLanguages.value = selected.join(",");
+            });
+        });
+
+        document.addEventListener("click", function (event) {
+            if (!event.target.closest(".language-select-container")) {
+                languageDropdown.classList.remove("show");
+            }
         });
 
     </script>
