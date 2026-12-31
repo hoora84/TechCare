@@ -19,13 +19,11 @@
 
         <div class="login-card">
 
-            <!-- TechCare Logo -->
             <div class="logo">
                 <div class="logo-icon">✚</div>
                 <h2>TechCare</h2>
             </div>
 
-            <!-- Login Heading -->
             <div class="login-heading">
                 <h1>Super Staff Portal</h1>
                 <p>
@@ -34,10 +32,20 @@
                 </p>
             </div>
 
-            <!-- Login Form -->
-            <form th:action="@{/staff/login}" method="post">
+            <form id="staffLoginForm"
+                  th:action="@{/staff/login}"
+                  method="post">
 
-                <!-- Email -->
+                <!-- Login error -->
+                <div th:if="${param.error}" class="login-error">
+                    Invalid email or password. Please try again.
+                </div>
+
+                <!-- Logout message -->
+                <div th:if="${param.logout}" class="login-success">
+                    You have successfully logged out.
+                </div>
+
                 <div class="form-group">
                     <label for="email">Email Address</label>
 
@@ -52,7 +60,6 @@
                     </div>
                 </div>
 
-                <!-- Password -->
                 <div class="form-group">
                     <label for="password">Password</label>
 
@@ -74,7 +81,6 @@
                     </div>
                 </div>
 
-                <!-- Remember Me and Forgot Password -->
                 <div class="form-options">
 
                     <label class="remember-me">
@@ -89,14 +95,12 @@
 
                 </div>
 
-                <!-- Login Button -->
                 <button type="submit" class="login-button">
                     Sign In
                 </button>
 
             </form>
 
-            <!-- Footer -->
             <div class="login-footer">
                 <p>Secure access for authorised TechCare staff.</p>
                 <p>© 2026 TechCare Hospital. All rights reserved.</p>
@@ -106,8 +110,8 @@
 
     </main>
 
-    <!-- Password Visibility Script -->
     <script>
+
         const passwordInput =
             document.getElementById("password");
 
@@ -155,12 +159,9 @@
             );
         });
 
-        // Authentication will be connected later.
-        document.getElementById("staffLoginForm")
-            .addEventListener("submit", function(event) {
-                event.preventDefault();
-                alert("Staff authentication has not been connected yet.");
-            });
+        // No custom submit handler is needed.
+        // Spring Security handles the login form.
+
     </script>
 
 </body>

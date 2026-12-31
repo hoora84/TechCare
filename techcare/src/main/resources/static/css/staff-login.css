@@ -256,3 +256,27 @@ body {
         flex-wrap: wrap;
     }
 }
+
+/* Login error message */
+
+.login-error {
+    color: #dc3545;
+    background: #fff0f0;
+    border: 1px solid #f5c2c7;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+/* Login success message */
+
+.login-success {
+    color: #198754;
+    background: #eaf7ef;
+    border: 1px solid #badbcc;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 14px;
+}
