@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctors | TechCare Admin</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/admin-doctors.css}">
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION BAR -->
+    <header class="admin-navbar">
+
+        <div class="nav-brand">
+            <span class="brand-icon">✚</span>
+            <h2>TechCare</h2>
+        </div>
+
+        <div class="nav-search">
+            <span class="search-icon">⌕</span>
+            <input type="text" placeholder="Search here...">
+        </div>
+
+        <div class="admin-profile">
+            <img
+                th:src="@{/images/admin-profile.jpg}"
+                src="/images/admin-profile.jpg"
+                alt="TechCare hospital profile"
+                class="profile-image">
+
+            <div class="profile-details">
+                <h4 th:text="${adminName}">Super Admin</h4>
+                <span>Super Administrator</span>
+            </div>
+        </div>
+
+    </header>
+
+
+    <!-- SIDEBAR AND MAIN CONTENT -->
+    <div class="admin-layout">
+
+        <!-- LEFT SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-heading">
+                <span>MAIN MENU</span>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a href="/admin/home" class="sidebar-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/admin/appointments" class="sidebar-link">
+                    <i data-lucide="calendar-check"></i>
+                    <span>Appointments</span>
+                </a>
+
+                <a href="/admin/patients" class="sidebar-link">
+                    <i data-lucide="users"></i>
+                    <span>Patients</span>
+                </a>
+
+                <a href="/admin/doctors" class="sidebar-link active">
+                    <i data-lucide="stethoscope"></i>
+                    <span>Doctors</span>
+                </a>
+
+                <a href="/admin/departments" class="sidebar-link">
+                    <i data-lucide="building-2"></i>
+                    <span>Departments</span>
+                </a>
+
+                <a href="/admin/doctor-schedules" class="sidebar-link">
+                    <i data-lucide="calendar-clock"></i>
+                    <span>Doctor Schedules</span>
+                </a>
+
+                <a href="/admin/staff" class="sidebar-link">
+                    <i data-lucide="user-cog"></i>
+                    <span>Staff Management</span>
+                </a>
+
+                <a href="/admin/services" class="sidebar-link">
+                    <i data-lucide="heart-pulse"></i>
+                    <span>Services & Facilities</span>
+                </a>
+
+                <a href="/admin/reports" class="sidebar-link">
+                    <i data-lucide="chart-column"></i>
+                    <span>Reports & Analytics</span>
+                </a>
+
+                <a href="/admin/website" class="sidebar-link">
+                    <i data-lucide="globe"></i>
+                    <span>Website Management</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-heading system-heading">
+                <span>SYSTEM</span>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a href="/admin/roles" class="sidebar-link">
+                    <i data-lucide="shield-check"></i>
+                    <span>Roles & Permissions</span>
+                </a>
+
+                <a href="/admin/notifications" class="sidebar-link">
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+                </a>
+
+                <a href="/admin/settings" class="sidebar-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+
+                <a href="/admin/activity-logs" class="sidebar-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Activity Logs</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-logout">
+                <form th:action="@{/staff/logout}" method="post">
+                    <button type="submit" class="logout-button">
+                        <i data-lucide="log-out"></i>
+                        <span>Logout</span>
+                    </button>
+                </form>
+            </div>
+
+        </aside>
+
+
+        <!-- RIGHT MAIN CONTENT -->
+        <main class="admin-content doctors-content">
+
+            <div class="doctors-page-header">
+
+                <div class="doctors-title">
+                    <h1>Doctor Grid</h1>
+                    <p>Manage and organize your hospital doctors.</p>
+                </div>
+
+                <button type="button" class="new-doctor-button">
+                    <i data-lucide="plus"></i>
+                    <span>New Doctor</span>
+                </button>
+
+            </div>
+
+        </main>
+
+    </div>
+
+
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

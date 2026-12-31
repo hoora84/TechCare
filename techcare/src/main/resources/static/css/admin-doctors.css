@@ -1,0 +1,84 @@
+
+/* DOCTORS PAGE */
+
+.doctors-content {
+    flex: 1;
+    min-width: 0;
+    padding: 35px 40px;
+    background: #f5f8fc;
+}
+
+/* TOP PAGE HEADER */
+
+.doctors-page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 20px;
+}
+
+.doctors-title h1 {
+    color: #172b46;
+    font-size: 27px;
+    font-weight: 700;
+    margin: 0;
+}
+
+.doctors-title p {
+    color: #7b8797;
+    font-size: 14px;
+    margin-top: 9px;
+}
+
+/* NEW DOCTOR BUTTON */
+
+.new-doctor-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    padding: 13px 21px;
+
+    background: #10243e;
+    color: #ffffff;
+
+    border: none;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.new-doctor-button i {
+    width: 18px;
+    height: 18px;
+}
+
+.new-doctor-button:hover {
+    background: #2583d8;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 14px rgba(16, 36, 62, 0.18);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 600px) {
+
+    .doctors-content {
+        padding: 25px 18px;
+    }
+
+    .doctors-page-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .new-doctor-button {
+        width: 100%;
+    }
+}
