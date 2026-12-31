@@ -429,18 +429,79 @@
             </section>
 
 
-            <!-- SECOND CARD: RESERVED -->
+            <!-- SECOND CARD: ADDRESS INFORMATION -->
             <section class="registration-card second-information-card">
 
                 <div class="card-heading">
 
                     <div class="heading-icon">
-                        <i data-lucide="clipboard-list"></i>
+                        <i data-lucide="map-pin"></i>
                     </div>
 
                     <div>
-                        <h2>Section 2</h2>
-                        <p>Additional registration information will be added here.</p>
+                        <h2>Address Information</h2>
+                        <p>Doctor's residential address details</p>
+                    </div>
+
+                </div>
+
+                <div class="card-divider"></div>
+
+                <div class="doctor-details-grid">
+
+                    <!-- ADDRESS -->
+                    <div class="doctor-form-group address-full-width">
+                        <label for="address">Address</label>
+
+                        <input
+                            type="text"
+                            id="address"
+                            name="address"
+                            placeholder="Enter full address">
+                    </div>
+
+                    <!-- DISTRICT -->
+                    <div class="doctor-form-group">
+                        <label for="district">District</label>
+
+                        <select id="district" name="district" disabled>
+                            <option value="">Select District</option>
+                        </select>
+                    </div>
+
+                    <!-- PROVINCE -->
+                    <div class="doctor-form-group">
+                        <label for="province">Province</label>
+
+                        <select id="province" name="province">
+                            <option value="" selected disabled>
+                                Select Province
+                            </option>
+
+                            <option value="Western Province">Western Province</option>
+                            <option value="Central Province">Central Province</option>
+                            <option value="Southern Province">Southern Province</option>
+                            <option value="Northern Province">Northern Province</option>
+                            <option value="Eastern Province">Eastern Province</option>
+                            <option value="North Western Province">North Western Province</option>
+                            <option value="North Central Province">North Central Province</option>
+                            <option value="Uva Province">Uva Province</option>
+                            <option value="Sabaragamuwa Province">Sabaragamuwa Province</option>
+                        </select>
+                    </div>
+
+                    <!-- PIN CODE -->
+                    <div class="doctor-form-group">
+                        <label for="pinCode">PIN Code</label>
+
+                        <input
+                            type="text"
+                            id="pinCode"
+                            name="pinCode"
+                            placeholder="Enter PIN code"
+                            maxlength="5"
+                            inputmode="numeric"
+                            pattern="[0-9]{5}">
                     </div>
 
                 </div>
@@ -596,6 +657,100 @@
                 languageDropdown.classList.remove("show");
             }
         });
+
+        // Sri Lankan Provinces and Districts
+
+        const districtsByProvince = {
+            "Western Province": [
+                "Colombo",
+                "Gampaha",
+                "Kalutara"
+            ],
+
+            "Central Province": [
+                "Kandy",
+                "Matale",
+                "Nuwara Eliya"
+            ],
+
+            "Southern Province": [
+                "Galle",
+                "Matara",
+                "Hambantota"
+            ],
+
+            "Northern Province": [
+                "Jaffna",
+                "Kilinochchi",
+                "Mannar",
+                "Mullaitivu",
+                "Vavuniya"
+            ],
+
+            "Eastern Province": [
+                "Ampara",
+                "Batticaloa",
+                "Trincomalee"
+            ],
+
+            "North Western Province": [
+                "Kurunegala",
+                "Puttalam"
+            ],
+
+            "North Central Province": [
+                "Anuradhapura",
+                "Polonnaruwa"
+            ],
+
+            "Uva Province": [
+                "Badulla",
+                "Monaragala"
+            ],
+
+            "Sabaragamuwa Province": [
+                "Kegalle",
+                "Ratnapura"
+            ]
+        };
+
+        const provinceDropdown = document.getElementById("province");
+        const districtDropdown = document.getElementById("district");
+
+        function updateDistricts() {
+
+            const selectedProvince = provinceDropdown.value;
+
+            // Clear previous districts
+            districtDropdown.innerHTML = "";
+
+            // Add default option
+            const placeholder = document.createElement("option");
+            placeholder.value = "";
+            placeholder.textContent = "Select District";
+            placeholder.disabled = true;
+            placeholder.selected = true;
+
+            districtDropdown.appendChild(placeholder);
+
+            // Get districts
+            const districts = districtsByProvince[selectedProvince] || [];
+
+            districts.forEach(function (district) {
+
+                const option = document.createElement("option");
+
+                option.value = district;
+                option.textContent = district;
+
+                districtDropdown.appendChild(option);
+            });
+
+            districtDropdown.disabled = districts.length === 0;
+        }
+
+        // Update when province changes
+        provinceDropdown.addEventListener("change", updateDistricts);
 
     </script>
 
