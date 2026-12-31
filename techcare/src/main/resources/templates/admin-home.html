@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>TechCare - Login Successful</title>
+</head>
+<body>
+
+    <h1>Welcome to TechCare Super Admin</h1>
+
+    <p>You have successfully logged in.</p>
+
+    <form th:action="@{/staff/logout}" method="post">
+        <button type="submit">Logout</button>
+    </form>
+
+</body>
+</html>
