@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>New Doctor Registration | TechCare</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/new-doctor.css}">
+</head>
+
+<body>
+
+    <!-- TOP NAVIGATION -->
+    <header class="admin-navbar">
+
+        <div class="nav-brand">
+            <div class="brand-icon">✚</div>
+            <h2>TechCare</h2>
+        </div>
+
+        <div class="nav-search">
+            <i class="search-icon">⌕</i>
+            <input type="search"
+                   placeholder="Search anything..."
+                   aria-label="Search dashboard">
+        </div>
+
+        <div class="admin-profile">
+
+            <img
+                th:src="@{/images/admin-profile.jpg}"
+                src="/images/admin-profile.jpg"
+                alt="Admin profile"
+                class="profile-image">
+
+            <div class="profile-details">
+                <h4 th:text="${adminName}">Super Admin</h4>
+                <span>Super Administrator</span>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- SIDEBAR AND PAGE CONTENT -->
+    <div class="admin-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="admin-sidebar">
+
+            <div class="sidebar-heading">
+                <span>MAIN MENU</span>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a href="/admin/home" class="sidebar-link">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+
+                <a href="/admin/appointments" class="sidebar-link">
+                    <i data-lucide="calendar-check"></i>
+                    <span>Appointments</span>
+                </a>
+
+                <a href="/admin/patients" class="sidebar-link">
+                    <i data-lucide="users"></i>
+                    <span>Patients</span>
+                </a>
+
+                <a href="/admin/doctors" class="sidebar-link active">
+                    <i data-lucide="stethoscope"></i>
+                    <span>Doctors</span>
+                </a>
+
+                <a href="/admin/departments" class="sidebar-link">
+                    <i data-lucide="building-2"></i>
+                    <span>Departments</span>
+                </a>
+
+                <a href="/admin/doctor-schedules" class="sidebar-link">
+                    <i data-lucide="calendar-clock"></i>
+                    <span>Doctor Schedules</span>
+                </a>
+
+                <a href="/admin/staff" class="sidebar-link">
+                    <i data-lucide="user-cog"></i>
+                    <span>Staff Management</span>
+                </a>
+
+                <a href="/admin/services" class="sidebar-link">
+                    <i data-lucide="heart-pulse"></i>
+                    <span>Services & Facilities</span>
+                </a>
+
+                <a href="/admin/reports" class="sidebar-link">
+                    <i data-lucide="chart-column"></i>
+                    <span>Reports & Analytics</span>
+                </a>
+
+                <a href="/admin/website" class="sidebar-link">
+                    <i data-lucide="globe"></i>
+                    <span>Website Management</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-heading system-heading">
+                <span>SYSTEM</span>
+            </div>
+
+            <nav class="sidebar-menu">
+
+                <a href="/admin/roles" class="sidebar-link">
+                    <i data-lucide="shield-check"></i>
+                    <span>Roles & Permissions</span>
+                </a>
+
+                <a href="/admin/notifications" class="sidebar-link">
+                    <i data-lucide="bell"></i>
+                    <span>Notifications</span>
+                </a>
+
+                <a href="/admin/settings" class="sidebar-link">
+                    <i data-lucide="settings"></i>
+                    <span>Settings</span>
+                </a>
+
+                <a href="/admin/activity-logs" class="sidebar-link">
+                    <i data-lucide="clipboard-list"></i>
+                    <span>Activity Logs</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-logout">
+                <form th:action="@{/staff/logout}" method="post">
+                    <button type="submit" class="logout-button">
+                        <i data-lucide="log-out"></i>
+                        <span>Logout</span>
+                    </button>
+                </form>
+            </div>
+
+        </aside>
+
+
+        <!-- RIGHT CONTENT -->
+        <main class="admin-content registration-content">
+
+            <!-- PAGE TITLE -->
+            <div class="registration-heading">
+
+                <div>
+                    <h1>New Doctor Registration</h1>
+                    <p>Add a new doctor to the TechCare hospital system.</p>
+                </div>
+
+                <a href="/admin/doctors" class="back-button">
+                    <i data-lucide="arrow-left"></i>
+                    Back to Doctors
+                </a>
+
+            </div>
+
+
+            <!-- FIRST CARD: BASIC INFORMATION -->
+            <section class="registration-card basic-information-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-icon">
+                        <i data-lucide="user-round"></i>
+                    </div>
+
+                    <div>
+                        <h2>Basic Information</h2>
+                        <p>Doctor profile and personal information</p>
+                    </div>
+
+                </div>
+
+                <div class="card-divider"></div>
+
+
+                <!-- PROFILE IMAGE AREA -->
+                <div class="profile-upload-section">
+
+                    <div class="profile-upload-label">
+                        <h3>Profile Image</h3>
+                        <p>Upload a professional photograph of the doctor.</p>
+                    </div>
+
+                    <div class="profile-upload-content">
+
+                        <!-- IMAGE PREVIEW BOX -->
+                        <div class="doctor-image-box">
+
+                            <img
+                                id="doctorImagePreview"
+                                src=""
+                                alt="Doctor profile preview"
+                                hidden>
+
+                            <div class="image-placeholder"
+                                 id="imagePlaceholder">
+
+                                <i data-lucide="user-round"></i>
+                                <span>No Image</span>
+
+                            </div>
+
+                        </div>
+
+
+                        
+                        <div class="image-action-area">
+
+                            <div class="image-action-buttons">
+
+                                <input
+                                    type="file"
+                                    id="doctorImageInput"
+                                    accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                                    hidden>
+
+                                <button
+                                    type="button"
+                                    class="change-image-button"
+                                    id="changeImageButton">
+
+                                    <i data-lucide="image-plus"></i>
+                                    Change Image
+
+                                </button>
+
+                                <button
+                                    type="button"
+                                    class="remove-image-button"
+                                    id="removeImageButton">
+
+                                    <i data-lucide="trash-2"></i>
+                                    Remove
+
+                                </button>
+
+                            </div>
+
+                            <span class="image-help-text">
+                                JPG, PNG or WEBP
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- SECOND CARD: RESERVED -->
+            <section class="registration-card second-information-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-icon">
+                        <i data-lucide="clipboard-list"></i>
+                    </div>
+
+                    <div>
+                        <h2>Section 2</h2>
+                        <p>Additional registration information will be added here.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- THIRD CARD: RESERVED -->
+            <section class="registration-card third-information-card">
+
+                <div class="card-heading">
+
+                    <div class="heading-icon">
+                        <i data-lucide="folder-plus"></i>
+                    </div>
+
+                    <div>
+                        <h2>Section 3</h2>
+                        <p>More registration information will be added here.</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- ICONS -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
+
+    <!-- IMAGE PREVIEW -->
+    <script>
+
+        lucide.createIcons();
+
+        
+        const imageInput = document.getElementById("doctorImageInput");
+        const imagePreview = document.getElementById("doctorImagePreview");
+        const imagePlaceholder = document.getElementById("imagePlaceholder");
+
+        const changeImageButton = document.getElementById("changeImageButton");
+        const removeImageButton = document.getElementById("removeImageButton");
+
+        let selectedImageUrl = null;
+
+        // Open computer file selection window
+        changeImageButton.addEventListener("click", function () {
+            imageInput.click();
+        });
+
+        // Display selected image in profile box
+        imageInput.addEventListener("change", function () {
+
+            const file = imageInput.files[0];
+
+            if (!file) {
+                return;
+            }
+
+            const allowedTypes = [
+                "image/jpeg",
+                "image/png",
+                "image/webp"
+            ];
+
+            if (!allowedTypes.includes(file.type)) {
+                alert("Please select a JPG, PNG or WEBP image.");
+                imageInput.value = "";
+                return;
+            }
+
+            // Remove previous preview URL
+            if (selectedImageUrl) {
+                URL.revokeObjectURL(selectedImageUrl);
+            }
+
+            // Create preview URL
+            selectedImageUrl = URL.createObjectURL(file);
+
+            // Show image
+            imagePreview.src = selectedImageUrl;
+            imagePreview.hidden = false;
+
+            // Hide empty image placeholder
+            imagePlaceholder.style.display = "none";
+
+        });
+
+// Remove selected image
+removeImageButton.addEventListener("click", function () {
+
+    if (selectedImageUrl) {
+        URL.revokeObjectURL(selectedImageUrl);
+        selectedImageUrl = null;
+    }
+
+    imagePreview.src = "";
+    imagePreview.hidden = true;
+
+    imagePlaceholder.style.display = "flex";
+
+    imageInput.value = "";
+
+});
+
+
+        removeImageButton.addEventListener("click", function () {
+
+            if (selectedImageUrl) {
+                URL.revokeObjectURL(selectedImageUrl);
+                selectedImageUrl = null;
+            }
+
+            imagePreview.src = "";
+            imagePreview.hidden = true;
+
+            imagePlaceholder.style.display = "flex";
+
+            imageInput.value = "";
+
+        });
+
+    </script>
+
+</body>
+</html>

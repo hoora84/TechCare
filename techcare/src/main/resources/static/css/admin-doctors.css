@@ -82,3 +82,7 @@
         width: 100%;
     }
 }
+
+.new-doctor-button {
+    text-decoration: none;
+}

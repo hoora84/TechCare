@@ -25,5 +25,13 @@ public class AdminController {
 
         return "admin-doctors";
     }
-    
+
+    @GetMapping("/admin/doctors/new")
+    public String newDoctorPage(Principal principal, Model model) {
+
+        model.addAttribute("adminName", principal.getName());
+
+        return "new-doctor";
+    }
+
 }
