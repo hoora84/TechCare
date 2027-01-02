@@ -19,6 +19,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
+import org.springframework.web.bind.annotation.PathVariable;
 
 @Controller
 public class AdminController {
@@ -188,5 +189,20 @@ public class AdminController {
         } catch (IOException ignored) {
             // Do not hide the original registration error.
         }
+    }
+
+    @GetMapping("/admin/doctors/{id}")
+    public String viewDoctor(
+            @PathVariable Long id,
+            java.security.Principal principal,
+            Model model) {
+
+        model.addAttribute("adminName", principal.getName());
+
+        Doctor doctor = doctorService.getDoctorById(id);
+
+        model.addAttribute("doctor", doctor);
+
+        return "doctor-details";
     }
 }

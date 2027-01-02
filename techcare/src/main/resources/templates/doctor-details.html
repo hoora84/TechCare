@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Doctor Details | TechCare</title>
+
+    <link rel="stylesheet" th:href="@{/css/admin-dashboard.css}">
+    <link rel="stylesheet" th:href="@{/css/doctor-details.css}">
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <div class="doctor-details-container">
+
+        <!-- Page Heading -->
+        <div class="details-heading">
+
+            <div>
+                <h1>Doctor Details</h1>
+                <p>View the registered doctor's information.</p>
+            </div>
+
+            <a th:href="@{/admin/doctors}" class="back-button">
+                <i data-lucide="arrow-left"></i>
+                Back to Doctors
+            </a>
+
+        </div>
+
+        <!-- Doctor Profile -->
+        <div class="doctor-profile-card">
+
+            <div class="doctor-profile-image">
+
+                <img th:if="${doctor.profileImage != null
+                            and !doctor.profileImage.isEmpty()}"
+                     th:src="${doctor.profileImage}"
+                     alt="Doctor Profile">
+
+                <div th:unless="${doctor.profileImage != null
+                                and !doctor.profileImage.isEmpty()}"
+                     class="profile-placeholder">
+
+                    <i data-lucide="user-round"></i>
+
+                </div>
+
+            </div>
+
+            <div class="doctor-profile-info">
+
+                <span class="profile-label">REGISTERED DOCTOR</span>
+
+                <h2 th:text="${doctor.firstName + ' ' + doctor.lastName}">
+                    Doctor Name
+                </h2>
+
+                <p th:text="${doctor.specialist}">
+                    Specialist
+                </p>
+
+                <span class="department-badge"
+                      th:text="${doctor.department}">
+                    Department
+                </span>
+
+            </div>
+
+        </div>
+
+        <!-- Basic Information -->
+        <section class="details-section">
+
+            <h2>
+                <i data-lucide="user-round"></i>
+                Basic Information
+            </h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Doctor ID</label>
+                    <p th:text="${doctor.doctorId}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>First Name</label>
+                    <p th:text="${doctor.firstName}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Last Name</label>
+                    <p th:text="${doctor.lastName}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Gender</label>
+                    <p th:text="${doctor.gender}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Date of Birth</label>
+                    <p th:text="${doctor.dob}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Registration Number</label>
+                    <p th:text="${doctor.registrationNumber}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Known Languages</label>
+                    <p th:text="${doctor.knownLanguages}"></p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Professional Information -->
+        <section class="details-section">
+
+            <h2>
+                <i data-lucide="stethoscope"></i>
+                Professional Information
+            </h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Department</label>
+                    <p th:text="${doctor.department}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Specialist</label>
+                    <p th:text="${doctor.specialist}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Consultation Fees</label>
+                    <p>
+                        LKR
+                        <span th:text="${doctor.fees}"></span>
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Contact Information -->
+        <section class="details-section">
+
+            <h2>
+                <i data-lucide="contact"></i>
+                Contact Information
+            </h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Phone Number</label>
+                    <p th:text="${doctor.phoneNumber}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Email Address</label>
+                    <p th:text="${doctor.emailAddress}"></p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Address Information -->
+        <section class="details-section">
+
+            <h2>
+                <i data-lucide="map-pin"></i>
+                Address Information
+            </h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Address</label>
+                    <p th:text="${doctor.address}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>District</label>
+                    <p th:text="${doctor.district}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Province</label>
+                    <p th:text="${doctor.province}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>PIN Code</label>
+                    <p th:text="${doctor.pinCode}"></p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Account Information -->
+        <section class="details-section">
+
+            <h2>
+                <i data-lucide="shield-check"></i>
+                Account Information
+            </h2>
+
+            <div class="details-grid">
+
+                <div class="detail-item">
+                    <label>Display Name</label>
+                    <p th:text="${doctor.displayName}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Username</label>
+                    <p th:text="${doctor.username}"></p>
+                </div>
+
+                <div class="detail-item">
+                    <label>Registration Date</label>
+                    <p th:text="${doctor.createdAt}"></p>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Bottom Button -->
+        <div class="details-footer">
+
+            <a th:href="@{/admin/doctors}" class="back-button">
+                Back to Doctors
+            </a>
+
+        </div>
+
+    </div>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>

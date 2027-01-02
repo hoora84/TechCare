@@ -50,5 +50,10 @@ public class DoctorService {
     public java.util.List<Doctor> getAllDoctors() {
         return doctorRepository.findAll();
     }
-    
+
+    public Doctor getDoctorById(Long id) {
+    return doctorRepository.findById(id)
+            .orElseThrow(() -> new IllegalArgumentException(
+                    "Doctor not found with ID: " + id));
+}
 }
