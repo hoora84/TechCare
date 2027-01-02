@@ -12,7 +12,13 @@
     <link rel="stylesheet" th:href="@{/css/new-doctor.css}">
 </head>
 
+
 <body>
+
+    <div th:if="${errorMessage}"
+        class="error-message"
+        th:text="${errorMessage}">
+    </div>
 
     <!-- TOP NAVIGATION -->
     <header class="admin-navbar">
@@ -156,6 +162,9 @@
 
             <!-- PAGE TITLE -->
             <div class="registration-heading">
+                <form th:action="@{/admin/doctors/save}"
+                    method="post"
+                    id="doctorRegistrationForm">
 
                 <div>
                     <h1>New Doctor Registration</h1>
@@ -172,6 +181,7 @@
 
             <!-- FIRST CARD: BASIC INFORMATION -->
             <section class="registration-card basic-information-card">
+
 
                 <div class="card-heading">
 
@@ -227,6 +237,7 @@
                                 <input
                                     type="file"
                                     id="doctorImageInput"
+                                    name="profileImage"
                                     accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
                                     hidden>
 
@@ -274,7 +285,8 @@
                             type="text"
                             id="doctorId"
                             name="doctorId"
-                            placeholder="Enter doctor ID">
+                            placeholder="Enter doctor ID"
+                            required>
                     </div>
 
                     <!-- First Name -->
@@ -284,7 +296,8 @@
                             type="text"
                             id="firstName"
                             name="firstName"
-                            placeholder="Enter first name">
+                            placeholder="Enter first name"
+                            required>
                     </div>
 
                     <!-- Last Name -->
@@ -294,14 +307,15 @@
                             type="text"
                             id="lastName"
                             name="lastName"
-                            placeholder="Enter last name">
+                            placeholder="Enter last name"
+                            required>
                     </div>
 
                     <!-- Department -->
                     <div class="doctor-form-group">
                         <label for="department">Department</label>
 
-                        <select id="department" name="department">
+                        <select id="department" name="department" required>
                             <option value="Medical Department">Medical Department</option>
                             <option value="Surgical Department">Surgical Department</option>
                             <option value="Women's and Children's Department">
@@ -323,7 +337,8 @@
                         <input type="text"
                             id="specialist"
                             name="specialist"
-                            placeholder="Enter specialist">
+                            placeholder="Enter specialist"
+                            required>
                     </div>
 
                     <!-- Consultation Fees -->
@@ -337,7 +352,8 @@
                                 id="fees"
                                 name="fees"
                                 placeholder="Enter consultation fees"
-                                min="0">
+                                min="0"
+                                required>
                         </div>
                     </div>
 
@@ -348,7 +364,8 @@
                             type="tel"
                             id="phoneNumber"
                             name="phoneNumber"
-                            placeholder="Enter phone number">
+                            placeholder="Enter phone number"
+                            required>
                     </div>
 
                     <!-- Email Address -->
@@ -358,7 +375,8 @@
                             type="email"
                             id="emailAddress"
                             name="emailAddress"
-                            placeholder="Enter email address">
+                            placeholder="Enter email address"
+                            required>
                     </div>
 
                     <!-- DOB -->
@@ -367,14 +385,15 @@
                         <input
                             type="date"
                             id="dob"
-                            name="dob">
+                            name="dob"
+                            required>
                     </div>
 
                     <!-- Gender -->
                     <div class="doctor-form-group">
                         <label for="gender">Gender</label>
 
-                        <select id="gender" name="gender">
+                        <select id="gender" name="gender" required>
                             <option value="Male">Male</option>
                             <option value="Female">Female</option>
                             <option value="Other">Other</option>
@@ -388,14 +407,15 @@
                             type="text"
                             id="registrationNumber"
                             name="registrationNumber"
-                            placeholder="Enter registration number">
+                            placeholder="Enter registration number"
+                            required>
                     </div>
 
                     <!-- Known Languages -->
                     <div class="doctor-form-group">
                         <label for="knownLanguages">Known Languages</label>
 
-                        <div class="language-select-container">
+                        <div class="language-select-container" required>
                             <input type="text"
                                 id="knownLanguages"
                                 placeholder="Select known languages"
@@ -450,21 +470,22 @@
                 <div class="doctor-details-grid">
 
                     <!-- ADDRESS -->
-                    <div class="doctor-form-group address-full-width">
+                    <div class="doctor-form-group address-full-width" required>
                         <label for="address">Address</label>
 
                         <input
                             type="text"
                             id="address"
                             name="address"
-                            placeholder="Enter full address">
+                            placeholder="Enter full address"
+                            required>
                     </div>
 
                     <!-- DISTRICT -->
                     <div class="doctor-form-group">
                         <label for="district">District</label>
 
-                        <select id="district" name="district" disabled>
+                        <select id="district" name="district" disabled required>
                             <option value="">Select District</option>
                         </select>
                     </div>
@@ -473,7 +494,7 @@
                     <div class="doctor-form-group">
                         <label for="province">Province</label>
 
-                        <select id="province" name="province">
+                        <select id="province" name="province" required>
                             <option value="" selected disabled>
                                 Select Province
                             </option>
@@ -501,7 +522,8 @@
                             placeholder="Enter PIN code"
                             maxlength="5"
                             inputmode="numeric"
-                            pattern="[0-9]{5}">
+                            pattern="[0-9]{5}"
+                            required>
                     </div>
 
                 </div>
@@ -530,14 +552,15 @@
                 <div class="account-details-grid">
 
                     <!-- DISPLAY NAME -->
-                    <div class="doctor-form-group">
+                    <div class="doctor-form-group" >
                         <label for="displayName">Display Name</label>
 
                         <input
                             type="text"
                             id="displayName"
                             name="displayName"
-                            placeholder="Enter display name">
+                            placeholder="Enter display name"
+                            required>
                     </div>
 
                     <!-- USERNAME -->
@@ -549,7 +572,8 @@
                             id="username"
                             name="username"
                             placeholder="Enter username"
-                            autocomplete="username">
+                            autocomplete="username"
+                            required>
                     </div>
 
                     <!-- PASSWORD -->
@@ -561,7 +585,8 @@
                             id="password"
                             name="password"
                             placeholder="Enter password"
-                            autocomplete="new-password">
+                            autocomplete="new-password"
+                            required>
                     </div>
 
                     <!-- CONFIRM PASSWORD -->
@@ -573,7 +598,8 @@
                             id="confirmPassword"
                             name="confirmPassword"
                             placeholder="Confirm password"
-                            autocomplete="new-password">
+                            autocomplete="new-password"
+                            required>
                     </div>
 
                 </div>
@@ -585,6 +611,8 @@
                     Save
                 </button>
             </div>
+
+        </form>
 
         </main>
 
@@ -669,22 +697,6 @@
 
         });
 
-
-        removeImageButton.addEventListener("click", function () {
-
-            if (selectedImageUrl) {
-                URL.revokeObjectURL(selectedImageUrl);
-                selectedImageUrl = null;
-            }
-
-            imagePreview.src = "";
-            imagePreview.hidden = true;
-
-            imagePlaceholder.style.display = "flex";
-
-            imageInput.value = "";
-
-        });
 
 
         const languageInput = document.getElementById("knownLanguages");

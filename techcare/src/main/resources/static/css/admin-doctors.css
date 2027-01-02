@@ -86,3 +86,208 @@
 .new-doctor-button {
     text-decoration: none;
 }
+
+
+/* =================================
+   DOCTOR CARD GRID
+================================= */
+
+.doctor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+    align-items: start;
+}
+
+/* DOCTOR CARD */
+
+.doctor-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 16px;
+    padding: 25px 20px;
+    text-align: center;
+    box-shadow: 0 4px 15px rgba(20, 40, 70, 0.05);
+    transition: 0.3s ease;
+}
+
+.doctor-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(20, 40, 70, 0.10);
+}
+
+/* THREE DOT MENU */
+
+.doctor-card-menu {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    z-index: 5;
+}
+
+.doctor-menu-button {
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    background: #f3f6fa;
+    color: #344054;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.doctor-menu-button:hover {
+    background: #e6edf5;
+}
+
+.doctor-menu-dropdown {
+    display: none;
+    position: absolute;
+    top: 42px;
+    right: 0;
+    width: 165px;
+    background: #ffffff;
+    border: 1px solid #e5eaf0;
+    border-radius: 10px;
+    padding: 7px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+    text-align: left;
+}
+
+.doctor-card-menu.open .doctor-menu-dropdown {
+    display: block;
+}
+
+.doctor-menu-dropdown a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 10px;
+    border-radius: 6px;
+    color: #344054;
+    text-decoration: none;
+    font-size: 13px;
+}
+
+.doctor-menu-dropdown a:hover {
+    background: #f1f5f9;
+}
+
+.doctor-menu-dropdown .delete-doctor-option {
+    color: #dc2626;
+}
+
+/* PROFILE IMAGE */
+
+.doctor-card-image {
+    width: 105px;
+    height: 105px;
+    margin: 5px auto 15px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #edf2f7;
+}
+
+.doctor-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.doctor-card-image-placeholder {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #94a3b8;
+}
+
+.doctor-card-image-placeholder svg {
+    width: 45px;
+    height: 45px;
+}
+
+/* DOCTOR INFORMATION */
+
+.doctor-card-information h3 {
+    margin: 0 0 7px;
+    color: #172b4d;
+    font-size: 18px;
+}
+
+.doctor-department {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.doctor-card-divider {
+    height: 1px;
+    background: #e9edf2;
+    margin: 20px 0;
+}
+
+.doctor-card-detail {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 14px;
+    text-align: left;
+    font-size: 13px;
+}
+
+.doctor-card-detail span {
+    color: #64748b;
+}
+
+.doctor-card-detail strong {
+    color: #172b4d;
+    text-align: right;
+}
+
+/* EMPTY DOCTOR MESSAGE */
+
+.no-doctors-message {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 55px 20px;
+    background: #ffffff;
+    border: 1px dashed #cbd5e1;
+    border-radius: 14px;
+    color: #64748b;
+}
+
+.no-doctors-message h3 {
+    color: #172b4d;
+}
+
+/* SUCCESS MESSAGE */
+
+.success-message {
+    padding: 13px 18px;
+    margin-top: 20px;
+    border-radius: 8px;
+    background: #ecfdf3;
+    color: #15803d;
+    border: 1px solid #bbf7d0;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1100px) {
+    .doctor-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .doctor-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,17 @@
+
+package com.techcare.techcare.repository;
+
+import com.techcare.techcare.entity.Doctor;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+@Repository
+public interface DoctorRepository extends JpaRepository<Doctor, Long> {
+
+    boolean existsByDoctorId(String doctorId);
+
+    boolean existsByEmailAddress(String emailAddress);
+
+    boolean existsByUsername(String username);
+
+}

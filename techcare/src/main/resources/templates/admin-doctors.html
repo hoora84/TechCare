@@ -11,7 +11,13 @@
     <link rel="stylesheet" th:href="@{/css/admin-doctors.css}">
 </head>
 
+
 <body>
+
+    <div th:if="${successMessage}"
+        class="success-message"
+        th:text="${successMessage}">
+    </div>
 
     <!-- TOP NAVIGATION BAR -->
     <header class="admin-navbar">
@@ -149,6 +155,7 @@
         <!-- RIGHT MAIN CONTENT -->
         <main class="admin-content doctors-content">
 
+            <!-- PAGE HEADER -->
             <div class="doctors-page-header">
 
                 <div class="doctors-title">
@@ -163,6 +170,124 @@
 
             </div>
 
+            <!-- SUCCESS MESSAGE -->
+            <div class="success-message"
+                th:if="${successMessage}"
+                th:text="${successMessage}">
+            </div>
+
+            <!-- DOCTOR CARDS -->
+            <div class="doctor-grid">
+
+                <!-- SHOW THIS WHEN THERE ARE NO DOCTORS -->
+                <div class="no-doctors-message"
+                    th:if="${#lists.isEmpty(doctors)}">
+
+                    <i data-lucide="stethoscope"></i>
+                    <h3>No Doctors Registered Yet</h3>
+                    <p>Click the New Doctor button to register your first doctor.</p>
+
+                </div>
+
+                <!-- INDIVIDUAL DOCTOR CARD -->
+                <div class="doctor-card"
+                    th:each="doctor : ${doctors}">
+
+                    <!-- THREE-DOT MENU -->
+                    <div class="doctor-card-menu">
+
+                        <button type="button"
+                                class="doctor-menu-button"
+                                aria-label="Doctor options"
+                                aria-expanded="false">
+
+                            <i data-lucide="more-vertical"></i>
+
+                        </button>
+
+                        <div class="doctor-menu-dropdown">
+
+                            <a th:href="@{/admin/doctors/{id}(id=${doctor.id})}">
+                                <i data-lucide="eye"></i>
+                                View Details
+                            </a>
+
+                            <a th:href="@{/admin/doctors/edit/{id}(id=${doctor.id})}">
+                                <i data-lucide="pencil"></i>
+                                Edit Doctor
+                            </a>
+
+                            <a th:href="@{/admin/doctors/delete/{id}(id=${doctor.id})}"
+                            class="delete-doctor-option">
+                                <i data-lucide="trash-2"></i>
+                                Delete Doctor
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DOCTOR PROFILE IMAGE -->
+                    <div class="doctor-card-image">
+
+                        <img
+                            th:if="${doctor.profileImage != null and !doctor.profileImage.isEmpty()}"
+                            th:src="${doctor.profileImage}"
+                            alt="Doctor profile">
+
+                        <div
+                            class="doctor-card-image-placeholder"
+                            th:unless="${doctor.profileImage != null and !doctor.profileImage.isEmpty()}">
+
+                            <i data-lucide="user-round"></i>
+
+                        </div>
+
+                    </div>
+
+                    <!-- DOCTOR INFORMATION -->
+                    <div class="doctor-card-information">
+
+                        <h3 th:text="${'Dr. ' + doctor.firstName + ' ' + doctor.lastName}">
+                            Dr. Doctor Name
+                        </h3>
+
+                        <p class="doctor-department"
+                        th:text="${doctor.department}">
+                            Medical Department
+                        </p>
+
+                        <div class="doctor-card-divider"></div>
+
+                        <div class="doctor-card-detail">
+
+                            <span>Specialist</span>
+
+                            <strong th:text="${doctor.specialist}">
+                                Specialist
+                            </strong>
+
+                        </div>
+
+                        <div class="doctor-card-detail">
+
+                            <span>Consultation Fee</span>
+
+                            <strong>
+                                LKR
+                                <span th:text="${#numbers.formatDecimal(doctor.fees, 1, 2)}">
+                                    0.00
+                                </span>
+                            </strong>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
         </main>
 
     </div>
@@ -170,6 +295,44 @@
 
     <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js"></script>
     <script>
+        lucide.createIcons();
+    </script>
+
+    <script>
+        document.querySelectorAll(".doctor-menu-button").forEach(button => {
+
+            button.addEventListener("click", function (event) {
+
+                event.stopPropagation();
+
+                const currentMenu = button.closest(".doctor-card-menu");
+
+                document.querySelectorAll(".doctor-card-menu").forEach(menu => {
+                    if (menu !== currentMenu) {
+                        menu.classList.remove("open");
+                        menu.querySelector(".doctor-menu-button")
+                            .setAttribute("aria-expanded", "false");
+                    }
+                });
+
+                currentMenu.classList.toggle("open");
+
+                button.setAttribute(
+                    "aria-expanded",
+                    currentMenu.classList.contains("open")
+                );
+            });
+
+        });
+
+        document.addEventListener("click", function () {
+            document.querySelectorAll(".doctor-card-menu").forEach(menu => {
+                menu.classList.remove("open");
+                menu.querySelector(".doctor-menu-button")
+                    .setAttribute("aria-expanded", "false");
+            });
+        });
+
         lucide.createIcons();
     </script>
 
